@@ -4,23 +4,44 @@
 #grid h2{grid-column:1/-1;margin:14px 0 2px;font-size:19px}.tile{font-size:15px}.tile span{font-size:29px}aside{font-size:14px;margin:12px 0}a{color:#20634f}#filters{margin:12px 0}#filters select{font-size:15px}
 body{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(32px + env(safe-area-inset-bottom));max-width:680px;font-family:-apple-system,system-ui,sans-serif}
 header{font-size:19px}section{margin:14px 0;padding:19px}nav{margin:12px 0}#filters select{font-size:16px}#grid{gap:9px}.tile{box-shadow:0 3px 7px #213e3805;border-color:#ebe9e0}.tile span{font-size:35px}.tile small{font-size:12px;margin-top:3px}h2{letter-spacing:-.4px}summary{cursor:pointer;font-weight:600}details{font-size:14px;padding:10px 0}#transfer{background:#e5efe6;border-radius:16px;padding:12px 14px}#transfer button{padding:9px 13px;font-size:14px}#ready{font-size:12px;color:#386553;margin-top:5px}#transfer p{margin:8px 0}header button{white-space:nowrap}dialog{max-height:90dvh}#warn:empty{display:none}#grid h2{font-size:17px}#history input{min-width:0}footer{border-top:1px solid #d6dfd9;padding:14px 0}button{touch-action:manipulation}
-</style>
-<header>🥄 Первая ложка<button class="green" id="add">＋ Запись</button></header>
-<section><div>Дневник прикорма<h1 id="count"></h1><small id="today"></small></div>
-<svg viewBox="0 0 180 170" aria-hidden="true"><g transform="rotate(12 90 90)"><path d="M92 49Q88 26 102 11" stroke="#67472f" fill="none" stroke-width="7" stroke-linecap="round"/><path d="M93 38Q55 47 45 9Q85 3 93 38" fill="#418160"/><path d="M90 36C47 36 66 66 33 101C-16 181 179 198 152 108C139 81 129 78 124 59Q119 35 90 36" fill="#b4ce56"/><g fill="#283c2b"><circle cx="70" cy="104" r="5"/><circle cx="113" cy="104" r="5"/></g><path d="M83 112q9 13 18 0" fill="none" stroke="#283c2b" stroke-width="4" stroke-linecap="round"/><g fill="#ff967b"><ellipse cx="55" cy="116" rx="10" ry="6"/><ellipse cx="128" cy="116" rx="10" ry="6"/></g></g></svg></section>
-<details id="transfer"><summary>Установка и перенос записей</summary><p>В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить». Если есть переключатель «Открывать как веб-приложение», включите его.</p><p>Сначала откройте новую иконку. В FirstSpoon выберите «Данные» → «Сохранить в Файлы». В новой версии загрузите этот JSON и сверьте записи в истории.</p><button id="importTop">Загрузить копию</button> <button id="saveTop">Скачать копию</button></details><div id="ready" role="status">Проверяем доступ без сети…</div><p id="warn" role="alert"></p>
-<nav><button id="products" class="on">Продукты</button><button id="journal">История</button></nav>
-<details><summary>О сроках прикорма и безопасности</summary><aside>Возрастные группы взяты с плаката. Это ориентиры для поиска, а не назначения. <a href="https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding">ВОЗ</a> рекомендует начинать прикорм примерно в 6 месяцев. Учитывайте готовность ребёнка и рекомендации педиатра. <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html">Безопасная подача</a></aside></details><div id="filters"><select id="age" aria-label="Группа на плакате"><option value="">Все сроки</option></select><select id="group" aria-label="Категория"><option value="">Все группы</option></select><input type="search" id="q" placeholder="Поиск продукта" aria-label="Поиск продукта"><select id="status" aria-label="Фильтр"><option>Все продукты</option><option>Пробовали</option><option>Ещё не пробовали</option></select></div>
-<div id="grid"></div><div id="history" hidden><div class="row"><input type="date" id="day" aria-label="Дата"><button id="all">Все дни</button></div><div id="list"></div></div>
-<footer>Дневник хранится на этом устройстве. Регулярно сохраняйте копию в «Файлы», особенно перед удалением приложения или очисткой данных Safari.<br>
+:root{--ink:#174739;--mint:#dfeddf;--line:#e6e9df;--muted:#607469}
+body{max-width:620px;padding:calc(12px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom));letter-spacing:-.15px}
+header{margin-bottom:20px;letter-spacing:-.6px}header button{padding:10px 16px;border-radius:30px}
+h1{font-size:29px;letter-spacing:-1px;margin:12px 0 18px;overflow-wrap:anywhere}h2{font-size:19px;margin:22px 0 11px}button{min-height:44px}button:focus-visible{outline:3px solid #d97438}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,620px);border-top:1px solid var(--line);background:#fffefbfa;padding:7px 4px calc(6px + env(safe-area-inset-bottom));margin:0;z-index:3;gap:0;border-radius:22px 22px 0 0;box-shadow:0 -4px 18px #3c583709}
+nav button{font-size:clamp(10px,2.9vw,13px);padding:7px 0;color:var(--muted);border-radius:16px}nav button.on{background:var(--mint);color:var(--ink)}nav svg{display:block;position:static;width:23px;margin:auto auto 3px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+section{min-height:150px;display:flex;align-items:center;background:linear-gradient(115deg,#ffe6d2,#ffdab8);margin:0 0 11px}section h1{margin:8px 0 3px;font-size:clamp(23px,6.6vw,32px)}#portrait,#bio,.link{background:none;border:none;padding:0;text-align:left;color:#23644d;font-size:14px}#portrait{position:absolute;inset:0 0 0 auto;width:35%;height:100%}#portrait svg{width:105%;right:0}#portrait img{width:90%;aspect-ratio:1;border:4px solid #fff9;border-radius:50%;object-fit:cover}#bio{min-height:36px;color:#76401e}#today{color:#784727;font-size:13px;font-weight:600}
+.stats,.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.duo{grid-template-columns:1fr 1fr}.stats button,.duo button,.card,.box,.entry,.prize{border:1px solid var(--line);border-radius:19px;background:white;padding:14px;text-align:left;overflow-wrap:anywhere}.stats button{padding:12px 6px;text-align:center}.stats strong,.duo strong{display:block;font-size:24px;letter-spacing:-1px}.stats small,.prize small{font-size:12px}.row .link{margin:11px 0 0;padding-left:4px}.card,.wide{display:flex;width:100%;align-items:center;gap:12px;margin:8px 0}.card>span,.icon{background:#fff0d9;border-radius:16px;font-size:26px;width:50px;height:50px;flex-shrink:0;display:grid;place-items:center;overflow:hidden}.card img,.photo{width:100%;height:100%;object-fit:cover}.card div{flex:1;min-width:0}.card:after{content:'›';color:#6e8878;font-size:22px}.wide{justify-content:center;color:var(--ink);background:var(--mint)}#recent .box{background:#edf3e7;padding:18px}#recent .wide{background:var(--ink);color:white;margin-bottom:0}
+.prize{display:flex;flex-direction:column;gap:6px;justify-content:space-between;font-size:15px}.prize.won{background:#fef0cf;border-color:#f5dfb0}.prize i{font-style:normal;font-size:32px}.prize:not(.won) i{filter:grayscale(.85);opacity:.7}.prize progress{width:100%;height:7px;accent-color:#287458}#moments{margin-top:14px}.box{margin:9px 0}.box svg{position:static;width:100%;display:block}.box strong{font-size:19px}.box .row{flex-wrap:wrap}#logs .card{padding:10px 13px}#erase{color:#a03928}#ok{flex:1}#extra img{display:block;max-height:160px;max-width:100%;border-radius:18px;margin:auto}input[type=checkbox]{display:inline;width:auto;vertical-align:middle}input[type=date],input[type=datetime-local]{min-width:0;max-width:100%;text-align:left}dialog{overscroll-behavior:contain}dialog h2{margin:6px 0}#warn:empty{display:none}#ready{margin:14px 0}footer{margin:0 0 10px}#transfer{font-size:14px}.tile{min-height:115px}#day{flex:1}#all{white-space:nowrap}main{min-height:60vh}
+</style><body>
+<header><span>🥄 Первая ложка</span><button class="green" id="add">＋ Запись</button></header>
+<p id="warn" role="alert"></p>
+<main id="p0">
+<section><div><small id="today"></small><h1 id="hello"></h1><button id="bio" onclick="go(4)"></button></div><button id="portrait" aria-label="Открыть профиль" onclick="go(4)"><svg viewBox="0 0 180 170" aria-hidden="true"><g transform="rotate(12 90 90)"><path d="M92 49Q88 26 102 11" stroke="#67472f" fill="none" stroke-width="7" stroke-linecap="round"/><path d="M93 38Q55 47 45 9Q85 3 93 38" fill="#418160"/><path d="M90 36C47 36 66 66 33 101C-16 181 179 198 152 108C139 81 129 78 124 59Q119 35 90 36" fill="#b4ce56"/><g fill="#283c2b"><circle cx="70" cy="104" r="5"/><circle cx="113" cy="104" r="5"/></g><path d="M83 112q9 13 18 0" fill="none" stroke="#283c2b" stroke-width="4" stroke-linecap="round"/><g fill="#ff967b"><ellipse cx="55" cy="116" rx="10" ry="6"/><ellipse cx="128" cy="116" rx="10" ry="6"/></g></g></svg></button></section>
+<div class="stats" id="stats"></div>
+<div class="row"><h2>Сегодня</h2><button class="link" onclick="go(2)">Дневник ›</button></div><div id="recent"></div>
+<div class="row"><h2>Достижения</h2><button class="link" onclick="go(3)">Все награды ›</button></div><div id="latest"></div>
+<div class="row"><h2>Рост и вес</h2><button class="link" onclick="measure()">＋ Замер</button></div><div id="lastSize"></div>
+</main>
+<main hidden id="p1"><h1>Продукты</h1><details><summary>О сроках прикорма и безопасности</summary><aside>Возрастные группы взяты с плаката. Это ориентиры для поиска, а не назначения. <a href="https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding">ВОЗ</a> рекомендует начинать прикорм примерно в 6 месяцев. Учитывайте готовность ребёнка и рекомендации педиатра. <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html">Безопасная подача</a></aside></details><div id="filters"><select id="age" aria-label="Группа на плакате"><option value="">Все сроки</option></select><select id="group" aria-label="Категория"><option value="">Все группы</option></select><input type="search" id="q" placeholder="Поиск продукта" aria-label="Поиск продукта"><select id="status" aria-label="Фильтр"><option>Все продукты</option><option>Пробовали</option><option>Ещё не пробовали</option></select></div>
+<div id="grid"></div></main>
+<main hidden id="p2"><h1>Дневник</h1><div id="history"><div class="row"><input type="date" id="day" aria-label="Дата"><button id="all">Все дни</button></div><div id="list"></div></div>
+</main>
+<main hidden id="p3"><h1>Достижения</h1><div id="awards"></div><h2>Первые события</h2><small>Нажмите на событие, чтобы добавить дату, фото или заметку.</small><div id="moments"></div><button onclick="milestone(-1)" class="wide">＋ Своё событие</button></main>
+<main hidden id="p4"><h1>Профиль</h1><button class="card" id="child" onclick="childEdit()"></button><div class="row"><h2>История измерений</h2><button class="link" onclick="measure()">＋ Замер</button></div><div id="charts"></div><div id="logs"></div>
+<h2>Данные и настройки</h2><details id="transfer"><summary>Установка и перенос записей</summary><p>В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить». Если есть переключатель «Открывать как веб-приложение», включите его.</p><p>Откройте новую иконку и загрузите JSON из старой версии. Для переноса из FirstSpoon выберите там «Данные» → «Сохранить в Файлы».</p><button id="importTop">Загрузить копию</button> <button id="saveTop">Скачать копию</button></details><div id="ready" role="status">Проверяем доступ без сети…</div>
+<footer>Записи и фотографии хранятся на этом устройстве. Копия содержит все данные, включая фото. Храните её в личной папке. Регулярно сохраняйте копию в «Файлы», особенно перед удалением приложения или очисткой данных Safari.<br>
 <button id="backup">Скачать копию</button><button id="restore">Загрузить копию</button><input type="file" id="file" accept=".json" hidden></footer>
-<dialog id="modal"><form id="form"><div class="row"><h2 id="title"></h2><button type="button" id="closeBtn" aria-label="Закрыть">✕</button></div>
+<small>Первая ложка · 2.0</small></main>
+<nav><button onclick="go(0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Главная</button><button onclick="go(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7C3 2 0 15 8 21L12 20 16 21C24 15 21 2 12 7M12 7Q11 2 17 2Q17 6 12 7"/></svg>Продукты</button><button onclick="go(2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3H20V21H5Q2 21 3 18V6Q3 3 5 3M7 3V21M11 8H16M11 12H15"/></svg>Дневник</button><button onclick="go(3)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9C18 18 6 18 6 9ZM6 5H2Q2 12 7 11M18 5H22Q22 12 17 11M12 16V21M7 21H17"/></svg>Награды</button><button onclick="go(4)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M3 21C3 11 21 11 21 21Z"/></svg>Профиль</button></nav><dialog id="modal"><form id="form"><div class="row"><h2 id="title"></h2><button type="button" id="closeBtn" aria-label="Закрыть">✕</button></div>
 <label>Продукт<input required id="food" list="choices" maxlength="70" placeholder="Введите название"><datalist id="choices"></datalist></label>
 <label>Дата и время<input required id="time" type="datetime-local"></label>
 <label>Сколько съели<input id="amount" maxlength="60" placeholder="Например, пол-ложки"></label>
 <label>Как понравилось?<select id="like"><option value="">Не отмечено</option><option>😋 Понравилось</option><option>😐 Пока непонятно</option><option>🙁 Не понравилось</option></select></label>
 <label>Наблюдения<textarea id="notes" rows="2" placeholder="Что заметили и когда"></textarea></label>
 <div class="row"><button id="remove" type="button">Удалить</button><button class="green" style="flex:1">Сохранить</button></div></form></dialog>
+
+<dialog id="extra"><form id="extraForm"><div class="row"><h2 id="extraTitle"></h2><button type="button" aria-label="Закрыть" onclick="document.getElementById('extra').close()">✕</button></div><div id="inputs"></div><div class="row"><button id="erase" type="button">Удалить</button><button id="ok" class="green">Сохранить</button></div></form></dialog>
 <script>
 const $=id=>document.getElementById(id),key='spoon.journal.v1',base={'Брокколи':'🥦','Морковь':'🥕','Яблоко':'🍎','Груша':'🍐','Банан':'🍌','Авокадо':'🥑','Кабачок':'🌱','Тыква':'🎃','Картофель':'🥔','Гречка':'🥣','Овсянка':'🌾','Рис':'🍚','Индейка':'🦃','Говядина':'🥩','Яйцо':'🥚','Рыба':'🐟','Йогурт':'🥛','Персик':'🍑'};
 const catalog=[{"age":"4–6 мес.","group":"Фрукты и ягоды","icon":"🍐","items":["Яблоко","Груша","Чернослив"]},{"age":"4–6 мес.","group":"Овощи и зелень","icon":"🥕","items":["Брокколи","Кабачок","Цветная капуста","Тыква","Морковь","Картофель"]},{"age":"4–6 мес.","group":"Углеводы","icon":"🌾","items":["Гречневая каша","Кукурузная каша","Рисовая каша","Овсяная каша"]},{"age":"5 мес.","group":"Жиры","icon":"🥑","items":["Подсолнечное масло","Оливковое масло","Кукурузное масло"]},{"age":"6–7 мес.","group":"Белки","icon":"🍗","items":["Кролик","Индейка","Говядина","Телятина","Перепёлка","Курица"]},{"age":"7 мес.","group":"Жиры","icon":"🥑","items":["Авокадо","Желток яйца","Сливочное масло"]},{"age":"7–8 мес.","group":"Фрукты и ягоды","icon":"🍐","items":["Абрикос","Слива","Банан","Смородина","Шиповник","Персик","Черника","Вишня"]},{"age":"7–10 мес.","group":"Углеводы","icon":"🌾","items":["Мультизлаковая каша","Пшеничная каша","Ячневая каша","Хлеб","Печенье"]},{"age":"7–11 мес.","group":"Овощи и зелень","icon":"🥕","items":["Белокочанная капуста","Стручковая фасоль","Баклажан","Зелёный горошек","Петрушка","Помидор","Сладкий перец","Укроп","Шпинат","Свёкла","Ревень"]},{"age":"8–11 мес.","group":"Белки","icon":"🍗","items":["Кефир","Биолакт","Творог","Рыба","Говяжья печень","Куриная печень"]},{"age":"9–11 мес.","group":"Фрукты и ягоды","icon":"🍐","items":["Ежевика","Инжир","Нектарин","Крыжовник","Земляника","Клубника","Жимолость","Черешня"]},{"age":"11+ мес.","group":"Углеводы","icon":"🌾","items":["Горох","Фасоль","Чечевица","Макароны"]},{"age":"12+ мес.","group":"Фрукты и ягоды","icon":"🍐","items":["Ананас","Апельсин","Дыня","Грейпфрут","Киви","Лимон","Мандарин","Помело","Хурма","Гранат","Арбуз","Виноград","Брусника","Голубика","Манго","Малина"]},{"age":"12+ мес.","group":"Овощи и зелень","icon":"🥕","items":["Кукуруза","Лук","Кинза","Огурец","Редис"]},{"age":"12+ мес.","group":"Белки","icon":"🍗","items":["Баранина","Субпродукты","Молоко","Свинина","Орехи","Сыр"]},{"age":"12+ мес.","group":"Жиры","icon":"🥑","items":["Рыба жирных сортов"]},{"age":"18+ мес.","group":"Углеводы","icon":"🌾","items":["Булгур","Киноа","Перловая каша"]},{"age":"18+ мес.","group":"Жиры","icon":"🥑","items":["Арахис","Кунжут","Семена чиа","Семена льна","Тыквенные семечки","Семена подсолнечника"]},{"age":"36+ мес.","group":"Белки","icon":"🍗","items":["Креветки","Мидии","Кальмар","Сом","Белые грибы"]},{"age":"Без срока","group":"Аллергены","icon":"🔎","items":["Коровье молоко","Куриное яйцо","Соя","Рыба","Арахис","Орехи","Пшеница","Моллюски","Ракообразные"]},{"age":"Без срока","group":"Дополнительно","icon":"🥄","items":["Йогурт"]}];
@@ -30,14 +51,118 @@ const now=()=>{let d=new Date();return new Date(+d-d.getTimezoneOffset()*60000).
 const aliases={'гречка':'гречневая каша','овсянка':'овсяная каша','рис':'рисовая каша','яйцо':'куриное яйцо'},keyOf=s=>Object.hasOwn(aliases,norm(s))?aliases[norm(s)]:norm(s);
 let rows=[],edit=-1;
 function parse(s){let a=JSON.parse(s);if(!Array.isArray(a)||!a.every(r=>r&&['food','time','amount','like','notes'].every(k=>typeof r[k]=='string')&&r.food.trim()&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(r.time)&&!isNaN(Date.parse(r.time))))throw Error();return a}
-try{rows=parse(localStorage.getItem(key)||'[]')}catch{$('warn').textContent='Не удалось прочитать записи. Скачайте копию перед выходом.'}
-function save(){try{localStorage.setItem(key,JSON.stringify(rows));$('warn').textContent=''}catch{$('warn').textContent='Записи доступны до закрытия страницы. Скачайте копию.'}render()}
+const metaKey='spoon.child.v2',empty=()=>({child:{name:'',birth:'',sex:'',photo:'',weight:'',height:''},sizes:[],events:[]});
+let data=empty(),page=0,locked=false;
+const today=()=>now().slice(0,10),numeric=v=>v!==''&&Number.isFinite(+v)&&+v>0,attr=s=>esc(String(s??'')).replaceAll('"','&quot;'),pear=$('portrait').innerHTML;
+function validDate(d){return typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d}
+function validate(a){
+const str=v=>typeof v==='string',photo=v=>v===''||str(v)&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(v),pair=v=>[v.weight,v.height].every(x=>x===''||str(x)&&numeric(x)),c=a.child;
+if(!str(c.name)||!str(c.sex)||!photo(c.photo)||!pair(c)||c.birth&&!validDate(c.birth)||!str(c.birth)||!Array.isArray(a.sizes)||!a.sizes.every(v=>validDate(v.date)&&pair(v))||!Array.isArray(a.events)||!a.events.every(v=>validDate(v.date)&&str(v.title)&&str(v.notes)&&photo(v.photo)))throw Error();
+return a
+}
+try{rows=parse(localStorage.getItem(key)??'[]');data=validate(JSON.parse(localStorage.getItem(metaKey)??JSON.stringify(empty())))}catch{locked=true;$('warn').textContent='Ошибка чтения данных. Сохранение остановлено, чтобы защитить записи. Не очищайте данные сайта.'}
+function write(k,v){if(locked){alert('Запись заблокирована из-за ошибки чтения.');return false}try{localStorage.setItem(k,JSON.stringify(v));return true}catch{alert('Не удалось сохранить. Проверьте свободное место или уберите фото.');return false}}
+function go(n){page=n;document.querySelectorAll('main').forEach((m,i)=>m.hidden=n!==i);document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-current',i===n?'page':'false')});render();window.scrollTo(0,0)}
+function ageOf(b,d=today()){
+if(!b||b>d)return '';
+let [y,m,a]=b.split('-').map(Number),[yy,mm]=d.split('-').map(Number),months=(yy-y)*12+mm-m;
+const ann=n=>Date.UTC(y,m-1+n,Math.min(a,new Date(Date.UTC(y,m+n,0)).getUTCDate()));
+if(ann(months)>Date.parse(d))months--;
+return months+' мес. '+(Date.parse(d)-ann(months))/86400000+' дн.'
+}
+const pic=(v,f)=>v?'<img alt="" src="'+attr(v)+'">':f;
+const card=(icon,title,sub,action)=>'<button class="card" onclick="'+action+'"><span>'+icon+'</span><div>'+esc(title)+'<small>'+esc(sub)+'</small></div></button>';
+const unit=(v,u)=>v?String(v).replace('.',',')+' '+u:'—';
+const defaults=['Первая улыбка','Первый зуб','Первый раз сел','Начал ползать','Первые шаги','Первое слово'],symbols=['😊','🦷','🧸','🐢','👣','💬'];
+function rewards(seen){
+const count=g=>new Set(catalog.filter(c=>c.group.startsWith(g)).flatMap(c=>c.items.map(keyOf)).filter(k=>seen.has(k))).size;
+let n=seen.size,b=data.child.birth;
+let birthday=b?String(+b.slice(0,4)+1)+b.slice(4):'';
+return [['🥄','Первая ложка',n,1],['🥦','Овощной эксперт',count('Овощи'),5],['🍓','Фруктовый гурман',count('Фрукты'),5],['🌈','Новые вкусы',n,20],['🧑‍🍳','Маленький гурман',n,50],['🏆','Большое путешествие',n,100],['🎂','Первый день рождения',+(!!birthday&&birthday<=today()),1]]
+}
+function dashboard(seen){
+let c=data.child,d=today(),age=ageOf(c.birth),daily=rows.filter(r=>r.time.startsWith(d)),prizes=rewards(seen),earned=prizes.filter(x=>x[2]>=x[3]);
+$('today').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+$('hello').textContent=c.name?'Привет, '+c.name+'!':'Первая ложка';
+$('bio').textContent=(age||'Заполнить профиль')+' ›';$('portrait').innerHTML=pic(c.photo,pear);
+$('stats').innerHTML=[[2,daily.length,'За сегодня'],[1,seen.size,'Продуктов'],[3,earned.length+'/'+prizes.length,'Наград']].map(([i,n,s])=>'<button onclick="go('+i+')"><strong>'+n+'</strong><small>'+s+'</small></button>').join('');
+$('recent').innerHTML=daily.slice(0,3).map((r,i)=>card('🥣',r.food,[r.time.slice(11),r.amount,r.like].filter(Boolean).join(' · '),'openForm(rows['+rows.indexOf(r)+'].food,'+rows.indexOf(r)+')')).join('')||'<div class="box">Сегодня записей пока нет.<button class="wide" onclick="openForm(\'\')">＋ Добавить приём пищи</button></div>';
+let next=prizes.find(x=>x[2]<x[3]),latest=data.events.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
+$('latest').innerHTML=(latest?card(pic(latest.photo,'⭐'),latest.title,date(latest.date),'milestone('+data.events.indexOf(latest)+')'):'')+(next?card(next[0],next[1],next[0]==='🎂'?'К первому дню рождения':next[2]+' из '+next[3]+' · следующая награда','go(3)'):card('🏆','Все награды открыты','Посмотреть достижения','go(3)'));
+$('awards').innerHTML='<p>Открыто '+earned.length+' из '+prizes.length+'</p><div class="duo">'+prizes.map(([i,t,v,m])=>'<div class="prize '+(v>=m?'won':'')+'"><i>'+i+'</i><b>'+t+'</b><small>'+(v>=m?'✓ Получено':i==='🎂'?(c.birth?'В первый день рождения':'Укажите дату рождения'):v+' из '+m+' продуктов')+'</small><progress aria-label="'+t+'" value="'+Math.min(v,m)+'" max="'+m+'"></progress></div>').join('')+'</div>';
+$('moments').innerHTML=data.events.map((v,i)=>card(pic(v.photo,symbols[defaults.indexOf(v.title)]||'⭐'),v.title,date(v.date)+(v.notes?' · '+v.notes:''),'milestone('+i+')')).join('')+defaults.map((t,i)=>data.events.some(v=>v.title===t)?'':card(symbols[i],t,'Добавить дату','milestone(-1,'+i+')')).join('');
+$('child').innerHTML='<span>'+pic(c.photo,'🍐')+'</span><div>'+esc(c.name||'Заполнить профиль')+'<small>'+[age,c.birth&&date(c.birth),c.sex].filter(Boolean).map(esc).join(' · ')+'</small></div>';
+sizes()
+}
+function sizes(){
+let c=data.child,a=data.sizes.map((v,i)=>({...v,i}));
+if(c.birth&&(c.weight||c.height))a.unshift({...c,date:c.birth,i:-1});
+a.sort((x,y)=>x.date.localeCompare(y.date));
+let latest='',graphs='';
+for(let [k,label,u] of [['height','Рост','см'],['weight','Вес','кг']]){
+let points=a.filter(v=>v[k]),last=points.at(-1),value=unit(last?.[k],u);
+latest+='<button onclick="go(4)"><small>'+label+'</small><strong>'+value+'</strong><small>'+(last?date(last.date):'Нет замеров')+'</small></button>';
+let ys=points.map(v=>+v[k]),xs=points.map(v=>Date.parse(v.date)),low=Math.min(...ys),high=Math.max(...ys);
+let path=ys.map((y,i)=>[xs.at(-1)===xs[0]?150:24+252*(xs[i]-xs[0])/(xs.at(-1)-xs[0]),high===low?56:90-63*(y-low)/(high-low)]);
+let chart=points.length?'<svg role="img" aria-label="'+label+' по датам" viewBox="0 0 300 110"><path d="M12 27H288M12 58H288M12 90H288" stroke="#e4e9e3"/><polyline points="'+path.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+(k==='weight'?'#d57c49':'#28805b')+'" stroke-width="3"/>'+path.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#204839"/>'+((i===0||i===path.length-1)&&!(i===0&&path.length>1&&path.at(-1)[0]-x<54)?'<text x="'+x+'" y="'+(y-10)+'" font-size="12" text-anchor="middle" fill="#234439">'+ys[i]+'</text>':'')).join('')+'</svg><div class="row"><small>'+date(points[0].date)+'</small><small>'+(points.length===1?'Первый замер':date(last.date))+'</small></div>':'<small>Добавьте первый замер</small>';
+graphs+='<div class="box"><div class="row"><b>'+label+'</b><strong>'+value+'</strong></div>'+chart+'</div>'
+}
+$('charts').innerHTML=graphs;$('lastSize').innerHTML='<div class="duo">'+latest+'</div>';
+$('logs').innerHTML=a.reverse().map(v=>'<button class="card" onclick="'+(v.i<0?'childEdit()':'measure('+v.i+')')+'"><div>'+(v.i<0?'При рождении · ':'')+date(v.date)+'<small>'+[unit(v.height,'см'),unit(v.weight,'кг')].join(' · ')+'</small></div></button>').join('')
+}
+function field(k,title,val='',type='text',extra=''){return '<label>'+title+'<input name="'+k+'" type="'+type+'" value="'+attr(val)+'" '+extra+'></label>'}
+function pair(v){return '<div class="duo">'+field('height','Рост, см',v.height,'number','min="0.1" max="300" step="any" inputmode="decimal"')+field('weight','Вес, кг',v.weight,'number','min="0.001" max="500" step="any" inputmode="decimal"')+'</div>'}
+async function resizePhoto(file){
+let img=new Image(),url=URL.createObjectURL(file);
+try{img.src=url;await img.decode();let canvas=document.createElement('canvas'),s=Math.min(1,480/Math.max(img.naturalWidth,img.naturalHeight));canvas.width=Math.max(1,Math.round(img.naturalWidth*s));canvas.height=Math.max(1,Math.round(img.naturalHeight*s));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/jpeg',.74)}finally{URL.revokeObjectURL(url)}
+}
+function editData(title,html,kind,i,photo){
+let dlg=$('extra'),form=$('extraForm');
+$('extraTitle').textContent=title;
+$('inputs').innerHTML=html+(kind==='sizes'?'':pic(photo,'')+'<label>Фотография<input id="photoFile" type="file" accept="image/*"></label>'+(photo?'<label><input type="checkbox" name="clear"> Убрать фото</label>':''));
+$('erase').hidden=i<0;$('ok').disabled=false;
+const commit=next=>{if(write(metaKey,next)){data=next;dlg.close();render()}};
+$('erase').onclick=()=>{if(confirm('Удалить эту запись?'))commit({...data,[kind]:data[kind].filter((v,j)=>j!==i)})};
+form.onsubmit=async e=>{
+e.preventDefault();let v=Object.fromEntries(new FormData(form));if(v.title!==undefined){v.title=v.title.trim();if(!v.title)return alert('Укажите название события.')}
+if(v.name!==undefined)v.name=v.name.trim();
+if(kind==='sizes'&&!v.weight&&!v.height)return alert('Укажите вес или рост.');
+if(kind==='child'&&!v.birth&&(v.weight||v.height))return alert('Для замеров при рождении укажите дату рождения.');
+if(kind==='child'&&v.birth&&[...data.events,...data.sizes].some(m=>m.date<v.birth))return alert('Проверьте дату рождения. Есть более ранние замеры или события.');
+let idx=i;
+if(kind==='sizes'&&i<0){idx=data.sizes.findIndex(m=>m.date===v.date);if(idx>=0){if(!confirm('Обновить замер за этот день?'))return;for(let k of ['height','weight'])v[k]||=data.sizes[idx][k]}}
+if(kind==='sizes'&&i>=0&&data.sizes.some((m,j)=>j!==i&&m.date===v.date))return alert('За этот день уже есть замер.');
+if(kind!=='sizes'){
+v.photo=v.clear?'':photo||'';delete v.clear;
+let f=$('photoFile').files[0];if(f){$('ok').disabled=true;try{v.photo=await resizePhoto(f)}catch{return alert('Не удалось открыть фото. Попробуйте JPEG.')}finally{$('ok').disabled=false}if(!dlg.open||!form.contains(e.target.querySelector('input')))return}
+}
+if(kind==='child')commit({...data,child:v});else{let a=data[kind].slice();a[idx<0?a.length:idx]=v;commit({...data,[kind]:a})}
+};dlg.showModal()
+}
+function childEdit(){let c=data.child;editData('О ребёнке',field('name','Имя',c.name,'text','maxlength="48"')+field('birth','Дата рождения',c.birth,'date','max="'+today()+'"')+'<label>Пол<select name="sex"><option value="">Не указан</option>'+['Девочка','Мальчик'].map(t=>'<option '+(c.sex===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label><b>При рождении</b>'+pair(c),'child',-1,c.photo)}
+function dated(v){return field('date','Дата',v.date||today(),'date','required min="'+data.child.birth+'" max="'+today()+'"')}
+function measure(i=-1){let v=data.sizes[i]||{};editData('Измерение',dated(v)+pair(v),'sizes',i)}
+function milestone(i,j){let v=data.events[i]||{};editData('Событие',field('title','Название',v.title||defaults[j]||'','text','required maxlength="80"')+dated(v)+'<label>Заметка<textarea name="notes" maxlength="800">'+esc(v.notes||'')+'</textarea></label>','events',i,v.photo)}
+$('backup').onclick=()=>{
+if(locked)return alert('Данные повреждены. Не заменяйте предыдущую копию.');
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,rows,data})],{type:'application/json'}));a.download='FirstSpoon-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+$('restore').onclick=()=>$('file').click();
+function unpack(raw){let x=JSON.parse(raw.replace(/^\uFEFF/,''));if(Array.isArray(x))return {list:parse(JSON.stringify(x)),meta:null};if(x.version!==2)throw Error();return {list:parse(JSON.stringify(x.rows)),meta:validate(x.data)}}
+$('file').onchange=async e=>{try{
+let {list,meta}=unpack(await e.target.files[0].text());
+if(locked||!confirm((meta?'Заменить дневник, профиль, замеры и события?':'Заменить только записи о прикорме? Профиль, замеры и события сохранятся.')+' Записей в копии: '+list.length))return;
+let old=localStorage.getItem(key);if(!write(key,list))return;
+if(meta&&!write(metaKey,meta)){if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old);return}
+rows=list;if(meta)data=meta;$('day').value='';go(2)
+}catch{alert('Не удалось открыть копию. Проверьте файл JSON.')}finally{e.target.value=''}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.querySelector('dialog[open]'))render()});
+
+
 function render(){
 rows.sort((a,b)=>b.time.localeCompare(a.time));
 let names=new Map(catalog.flatMap(c=>c.items.map(n=>[keyOf(n),n]))),extras=[],seen=new Set(rows.map(r=>keyOf(r.food)));
 for(let r of rows)if(!names.has(keyOf(r.food))){names.set(keyOf(r.food),r.food);extras.push(r.food)}
-$('count').textContent=seen.size?'Попробовали: '+seen.size:'Что пробуем сегодня?';
-$('today').textContent='Записей за сегодня — '+rows.filter(r=>r.time.startsWith(now().slice(0,10))).length;
+dashboard(seen);
 $('grid').replaceChildren();$('choices').replaceChildren();
 for(let n of names.values())$('choices').append(new Option(n,n));
 for(let c of [...catalog,{items:extras,age:'Без срока',group:'Дополнительно',icon:'🥄'}]){
@@ -55,20 +180,18 @@ let b=document.createElement('button');b.className='entry';b.innerHTML='<b>'+r.t
 if(!last)$('list').textContent='За выбранный период записей нет.'}
 const fields=['food','time','amount','like','notes'];
 function openForm(n,i=-1){edit=i;$('form').reset();$('time').max=$('time').value=now();$('food').value=n;$('remove').hidden=i<0;$('title').textContent=i<0?'Новая запись':'Изменить запись';if(i>=0)fields.forEach(k=>$(k).value=rows[i][k]);$('modal').showModal()}
-$('form').onsubmit=e=>{e.preventDefault();let r=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]));if(!r.food)return $('food').focus();rows[edit<0?rows.length:edit]=r;$('modal').close();$('q').value='';$('status').selectedIndex=0;$('day').value='';save()};
-$('remove').onclick=()=>{if(confirm('Удалить эту запись?')){rows.splice(edit,1);$('modal').close();save()}};
-$('closeBtn').onclick=()=>$('modal').close();$('add').onclick=()=>openForm($('history').hidden?$('q').value:'');
-function tab(h){$('history').hidden=!h;$('filters').hidden=$('grid').hidden=h;$('products').classList.toggle('on',!h);$('journal').classList.toggle('on',h);render()}
-$('journal').onclick=()=>tab(true);$('products').onclick=()=>tab(false);$('day').onchange=$('q').oninput=$('status').onchange=render;$('all').onclick=()=>{$('day').value='';render()};
-$('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(rows)],{type:'application/json'}));a.download='Prikorm-'+now().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{try{let a=parse((await e.target.files[0].text()).replace(/^\uFEFF/,''));if(confirm('Заменить текущий дневник копией? Записей в копии — '+a.length)){localStorage.setItem(key,JSON.stringify(a));rows=a;$('day').value='';$('transfer').open=false;tab(true);$('warn').textContent=''}}catch{alert('Не удалось загрузить копию. Проверьте формат JSON и свободное место.')}e.target.value=''};render()
 
+$('form').onsubmit=e=>{e.preventDefault();let r=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]));if(!r.food)return $('food').focus();let next=rows.slice();next[edit<0?rows.length:edit]=r;if(write(key,next)){rows=next;$('modal').close();$('q').value='';$('status').selectedIndex=0;$('day').value='';render()}};
+$('remove').onclick=()=>{if(confirm('Удалить эту запись?')){let next=rows.filter((_,i)=>i!==edit);if(write(key,next)){rows=next;$('modal').close();render()}}};
+$('closeBtn').onclick=()=>$('modal').close();$('add').onclick=()=>openForm(page===1?$('q').value:'');
+$('day').onchange=$('q').oninput=$('status').onchange=render;$('all').onclick=()=>{$('day').value='';render()};
+go(0);
 $('importTop').onclick=()=>$('file').click();$('saveTop').onclick=()=>$('backup').click();
-if(!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches&&!rows.length)$('transfer').open=true;
+
 function unavailable(){$('ready').textContent='Офлайн-доступ не подтверждён. Откройте страницу в Safari с интернетом.'}
 if('serviceWorker' in navigator){
 navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async r=>{
-let c=await caches.open('spoon-v1');if(await c.match('./index.html'))$('ready').textContent='✓ Дневник доступен без сети';else unavailable()
+let c=await caches.open('spoon-v2');if(await c.match('./index.html'))$('ready').textContent='✓ Дневник доступен без сети';else unavailable()
 }).catch(unavailable)
 }else unavailable()
 </script></html>

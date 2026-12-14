@@ -1,4 +1,4 @@
-const version='spoon-v1',files=['./index.html','./manifest.webmanifest','./icon180.png','./icon192.png','./icon512.png'];
+const version='spoon-v2',files=['./index.html','./manifest.webmanifest','./icon180.png','./icon192.png','./icon512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
 const cache=await caches.open(version);
 await Promise.all(files.map(async path=>{
@@ -7,7 +7,7 @@ if(!response.ok||response.redirected)throw Error(path);
 if(path.endsWith('.html')&&!(await response.clone().text()).includes('spoon.journal.v1'))throw Error('wrong page');
 await cache.put(path,response)
 }));await self.skipWaiting()})()));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('spoon-v1')])));
 self.addEventListener('fetch',e=>{
 const u=new URL(e.request.url);
 if(u.origin!==self.location.origin||e.request.method!=='GET'||u.search)return;
