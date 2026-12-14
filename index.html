@@ -13,17 +13,22 @@ nav button{font-size:clamp(10px,2.9vw,13px);padding:7px 0;color:var(--muted);bor
 section{min-height:150px;display:flex;align-items:center;background:linear-gradient(115deg,#ffe6d2,#ffdab8);margin:0 0 11px}section h1{margin:8px 0 3px;font-size:clamp(23px,6.6vw,32px)}#portrait,#bio,.link{background:none;border:none;padding:0;text-align:left;color:#23644d;font-size:14px}#portrait{position:absolute;inset:0 0 0 auto;width:35%;height:100%}#portrait svg{width:105%;right:0}#portrait img{width:90%;aspect-ratio:1;border:4px solid #fff9;border-radius:50%;object-fit:cover}#bio{min-height:36px;color:#76401e}#today{color:#784727;font-size:13px;font-weight:600}
 .stats,.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.duo{grid-template-columns:1fr 1fr}.stats button,.duo button,.card,.box,.entry,.prize{border:1px solid var(--line);border-radius:19px;background:white;padding:14px;text-align:left;overflow-wrap:anywhere}.stats button{padding:12px 6px;text-align:center}.stats strong,.duo strong{display:block;font-size:24px;letter-spacing:-1px}.stats small,.prize small{font-size:12px}.row .link{margin:11px 0 0;padding-left:4px}.card,.wide{display:flex;width:100%;align-items:center;gap:12px;margin:8px 0}.card>span,.icon{background:#fff0d9;border-radius:16px;font-size:26px;width:50px;height:50px;flex-shrink:0;display:grid;place-items:center;overflow:hidden}.card img,.photo{width:100%;height:100%;object-fit:cover}.card div{flex:1;min-width:0}.card:after{content:'›';color:#6e8878;font-size:22px}.wide{justify-content:center;color:var(--ink);background:var(--mint)}#recent .box{background:#edf3e7;padding:18px}#recent .wide{background:var(--ink);color:white;margin-bottom:0}
 .prize{display:flex;flex-direction:column;gap:6px;justify-content:space-between;font-size:15px}.prize.won{background:#fef0cf;border-color:#f5dfb0}.prize i{font-style:normal;font-size:32px}.prize:not(.won) i{filter:grayscale(.85);opacity:.7}.prize progress{width:100%;height:7px;accent-color:#287458}#moments{margin-top:14px}.box{margin:9px 0}.box svg{position:static;width:100%;display:block}.box strong{font-size:19px}.box .row{flex-wrap:wrap}#logs .card{padding:10px 13px}#erase{color:#a03928}#ok{flex:1}#extra img{display:block;max-height:160px;max-width:100%;border-radius:18px;margin:auto}input[type=checkbox]{display:inline;width:auto;vertical-align:middle}input[type=date],input[type=datetime-local]{min-width:0;max-width:100%;text-align:left}dialog{overscroll-behavior:contain}dialog h2{margin:6px 0}#warn:empty{display:none}#ready{margin:14px 0}footer{margin:0 0 10px}#transfer{font-size:14px}.tile{min-height:115px}#day{flex:1}#all{white-space:nowrap}main{min-height:60vh}
+
+nav button{font-size:clamp(9px,2.65vw,12px);letter-spacing:-.3px}nav{gap:0;padding-inline:1px}nav svg{width:21px}
+#overview{background:#e5f0e2;border-radius:20px;padding:13px 15px;margin-top:12px}#overview strong{display:block;font-size:23px;margin-bottom:4px}#overview .duo div+div{padding-left:12px;border-left:1px solid #c6d9c6}#overview>small{font-size:12px}#menuCard{background:#1d5847;color:white;border:0}#menuCard small,#menuCard:after{color:#d4ede0}#menuCard span{background:#ffffff24}.meal{border-radius:20px;background:white;border:1px solid var(--line);margin:10px 0;padding:9px 16px 16px}.meal .link{margin:0}.meal b{color:#296348}.meal strong{display:block;font-size:18px;margin:6px 0;line-height:1.28}.newFood{background:#fff1df;color:#824621;font-size:13px;padding:6px 9px;border-radius:10px;margin-top:9px}#menuWho{font-weight:600;overflow-wrap:anywhere}#month{flex:1}#byAge{white-space:nowrap}#rules{color:#654122;background:#ffedd9;border-radius:16px;padding:12px;font-size:14px}#pickerRow{margin-top:10px}#pickerRow button{color:#155a45}#advice{margin:10px 0}.dailyTotal{margin:0 0 9px;font-weight:600;color:#27654f}#list h2{margin-bottom:3px}
+#cheer{position:fixed;z-index:10;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(92%,420px);border:2px solid #fff9e6;background:#ffebbe;color:#4a361d;border-radius:24px;padding:18px;box-shadow:0 9px 32px #49310031;animation:pop .55s ease-out;pointer-events:auto}#cheer b{display:block;font-size:21px}#cheer span{display:block;overflow-wrap:anywhere;max-height:4.5em;overflow:auto}#cheer i{font-style:normal;font-size:34px;display:inline-block;animation:bounce .85s ease-in-out 2}#cheer:before,#cheer:after{content:'✦ ✧ ✦';color:#b56426;position:absolute;top:35%;left:5%;animation:burst 1.4s ease-out 2 both}#cheer:after{left:auto;right:5%;animation-delay:.15s}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50px) scale(.8)}70%{transform:translate(-50%,3px) scale(1.03)}}@keyframes bounce{50%{transform:translateY(-8px) rotate(15deg)}}@keyframes burst{0%{opacity:0;transform:scale(.3)}45%{opacity:1}100%{opacity:0;transform:translateY(-44px) scale(1.15)}}@media(prefers-reduced-motion:reduce){#cheer,#cheer i,#cheer:before,#cheer:after{animation:none}}#foodFields label small{font-size:12px}dialog input{min-height:44px}
 </style><body>
 <header><span>🥄 Первая ложка</span><button class="green" id="add">＋ Запись</button></header>
 <p id="warn" role="alert"></p>
 <main id="p0">
 <section><div><small id="today"></small><h1 id="hello"></h1><button id="bio" onclick="go(4)"></button></div><button id="portrait" aria-label="Открыть профиль" onclick="go(4)"><svg viewBox="0 0 180 170" aria-hidden="true"><g transform="rotate(12 90 90)"><path d="M92 49Q88 26 102 11" stroke="#67472f" fill="none" stroke-width="7" stroke-linecap="round"/><path d="M93 38Q55 47 45 9Q85 3 93 38" fill="#418160"/><path d="M90 36C47 36 66 66 33 101C-16 181 179 198 152 108C139 81 129 78 124 59Q119 35 90 36" fill="#b4ce56"/><g fill="#283c2b"><circle cx="70" cy="104" r="5"/><circle cx="113" cy="104" r="5"/></g><path d="M83 112q9 13 18 0" fill="none" stroke="#283c2b" stroke-width="4" stroke-linecap="round"/><g fill="#ff967b"><ellipse cx="55" cy="116" rx="10" ry="6"/><ellipse cx="128" cy="116" rx="10" ry="6"/></g></g></svg></button></section>
-<div class="stats" id="stats"></div>
+<div class="stats" id="stats"></div><div id="overview"></div><button id="menuCard" onclick="go(5)" class="card"><span>🍽️</span><div>Меню на день<small id="menuSub"></small></div></button>
 <div class="row"><h2>Сегодня</h2><button class="link" onclick="go(2)">Дневник ›</button></div><div id="recent"></div>
 <div class="row"><h2>Достижения</h2><button class="link" onclick="go(3)">Все награды ›</button></div><div id="latest"></div>
 <div class="row"><h2>Рост и вес</h2><button class="link" onclick="measure()">＋ Замер</button></div><div id="lastSize"></div>
 </main>
-<main hidden id="p1"><h1>Продукты</h1><details><summary>О сроках прикорма и безопасности</summary><aside>Возрастные группы взяты с плаката. Это ориентиры для поиска, а не назначения. <a href="https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding">ВОЗ</a> рекомендует начинать прикорм примерно в 6 месяцев. Учитывайте готовность ребёнка и рекомендации педиатра. <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html">Безопасная подача</a></aside></details><div id="filters"><select id="age" aria-label="Группа на плакате"><option value="">Все сроки</option></select><select id="group" aria-label="Категория"><option value="">Все группы</option></select><input type="search" id="q" placeholder="Поиск продукта" aria-label="Поиск продукта"><select id="status" aria-label="Фильтр"><option>Все продукты</option><option>Пробовали</option><option>Ещё не пробовали</option></select></div>
+<main hidden id="p1"><h1>Продукты</h1><details><summary>О сроках прикорма и безопасности</summary><aside>Возрастные группы служат для поиска. Новые позиции 12+ дополняют меню после года и не означают, что их нужно откладывать до года. Цельные орехи, твёрдые кусочки и круглые ягоды целиком опасны для малышей. Это ориентиры для поиска, а не назначения. <a href="https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding">ВОЗ</a> рекомендует начинать прикорм примерно в 6 месяцев. Учитывайте готовность ребёнка и рекомендации педиатра. <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html">Безопасная подача</a></aside></details><div id="filters"><select id="age" aria-label="Группа на плакате"><option value="">Все сроки</option></select><select id="group" aria-label="Категория"><option value="">Все группы</option></select><input type="search" id="q" placeholder="Поиск продукта" aria-label="Поиск продукта"><select id="status" aria-label="Фильтр"><option>Все продукты</option><option>Пробовали</option><option>Ещё не пробовали</option></select></div>
 <div id="grid"></div></main>
 <main hidden id="p2"><h1>Дневник</h1><div id="history"><div class="row"><input type="date" id="day" aria-label="Дата"><button id="all">Все дни</button></div><div id="list"></div></div>
 </main>
@@ -32,11 +37,21 @@ section{min-height:150px;display:flex;align-items:center;background:linear-gradi
 <h2>Данные и настройки</h2><details id="transfer"><summary>Установка и перенос записей</summary><p>В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить». Если есть переключатель «Открывать как веб-приложение», включите его.</p><p>Откройте новую иконку и загрузите JSON из старой версии. Для переноса из FirstSpoon выберите там «Данные» → «Сохранить в Файлы».</p><button id="importTop">Загрузить копию</button> <button id="saveTop">Скачать копию</button></details><div id="ready" role="status">Проверяем доступ без сети…</div>
 <footer>Записи и фотографии хранятся на этом устройстве. Копия содержит все данные, включая фото. Храните её в личной папке. Регулярно сохраняйте копию в «Файлы», особенно перед удалением приложения или очисткой данных Safari.<br>
 <button id="backup">Скачать копию</button><button id="restore">Загрузить копию</button><input type="file" id="file" accept=".json" hidden></footer>
-<small>Первая ложка · 2.0</small></main>
-<nav><button onclick="go(0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Главная</button><button onclick="go(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7C3 2 0 15 8 21L12 20 16 21C24 15 21 2 12 7M12 7Q11 2 17 2Q17 6 12 7"/></svg>Продукты</button><button onclick="go(2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3H20V21H5Q2 21 3 18V6Q3 3 5 3M7 3V21M11 8H16M11 12H15"/></svg>Дневник</button><button onclick="go(3)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9C18 18 6 18 6 9ZM6 5H2Q2 12 7 11M18 5H22Q22 12 17 11M12 16V21M7 21H17"/></svg>Награды</button><button onclick="go(4)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M3 21C3 11 21 11 21 21Z"/></svg>Профиль</button></nav><dialog id="modal"><form id="form"><div class="row"><h2 id="title"></h2><button type="button" id="closeBtn" aria-label="Закрыть">✕</button></div>
-<label>Продукт<input required id="food" list="choices" maxlength="70" placeholder="Введите название"><datalist id="choices"></datalist></label>
+<small>Первая ложка · 2.1</small></main>
+<main id="p5" hidden><h1>Меню на день</h1><p id="menuWho"></p>
+<div class="row"><select id="month" aria-label="Возраст для меню"></select><button id="byAge">По профилю</button></div>
+<label id="milkLabel">Молочное кормление<select id="milk"><option value="1">Грудное молоко</option><option value="2">Молочная смесь</option></select></label>
+<small id="advice"></small><div id="rules">Сочетайте знакомые продукты. Новый продукт предлагайте отдельно, потенциальные аллергены — по одному. Готовьте до мягкости, разминайте или измельчайте по навыкам ребёнка. Рыбу подавайте без костей, мясо и яйца полностью готовыми, молочные продукты — пастеризованными. Раздавите ягоды и бобовые. Без цельных орехов, косточек и твёрдых кусочков. Кормите сидя под присмотром.</div>
+<details><summary>Как пользоваться меню</summary>Это примеры, а не нормы, график или указание вводить продукт в конкретном месяце. Выбирайте подходящую еду с учётом переносимости и рекомендаций педиатра. Нажмите «Записать» и оставьте только то, что ребёнок действительно съел. Порядок в дневнике определяется временем. <a href="https://www.nhs.uk/best-start-in-life/baby/weaning/what-to-feed-your-baby/7-to-9-months/">7–9 мес.</a> · <a href="https://www.nhs.uk/best-start-in-life/baby/weaning/what-to-feed-your-baby/10-to-12-months/">10–12 мес.</a> · <a href="https://www.nhs.uk/best-start-in-life/baby/weaning/what-to-feed-your-baby/over-12-months/">От года</a> · <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html">Безопасность</a></details>
+<div class="row" id="pickerRow"><b id="variant"></b><button id="swap">Другое меню ↻</button></div><div id="plan"></div><button class="wide" onclick="openForm('',-1,1)">＋ Молочное кормление</button></main>
+<button id="cheer" hidden role="status" aria-live="polite"><i>🏅</i><b>Новый вкус!</b><span id="flavor"></span></button>
+<nav><button onclick="go(0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Главная</button><button onclick="go(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7C3 2 0 15 8 21L12 20 16 21C24 15 21 2 12 7M12 7Q11 2 17 2Q17 6 12 7"/></svg>Продукты</button><button onclick="go(2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3H20V21H5Q2 21 3 18V6Q3 3 5 3M7 3V21M11 8H16M11 12H15"/></svg>Дневник</button><button onclick="go(3)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9C18 18 6 18 6 9ZM6 5H2Q2 12 7 11M18 5H22Q22 12 17 11M12 16V21M7 21H17"/></svg>Награды</button><button onclick="go(4)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M3 21C3 11 21 11 21 21Z"/></svg>Профиль</button><button onclick="go(5)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q3 4 6 0V3M6 3v18M19 21V3Q13 4 14 14H19"/></svg>Меню</button></nav><dialog id="modal"><form id="form"><div class="row"><h2 id="title"></h2><button type="button" id="closeBtn" aria-label="Закрыть">✕</button></div>
+<label>Вид кормления<select id="kind"><option value="0">Прикорм / еда</option><option value="1">Грудное молоко</option><option value="2">Молочная смесь</option><option value="3">Прикорм + грудное молоко</option><option value="4">Прикорм + смесь</option></select></label>
+<div id="foodFields"><label>Продукты<input required id="food" list="choices" maxlength="400" placeholder="Кабачок + индейка"><small>Разделяйте знаком + или запятой</small><datalist id="choices"></datalist></label>
+<label>Съедено всего, г<input type="number" step="any" min="0" inputmode="decimal" id="grams" placeholder="Необязательно"></label></div>
+<label id="volumeLabel"><span id="volumeText"></span><input type="number" step="any" min="0" inputmode="decimal" id="ml" placeholder="Необязательно"></label>
 <label>Дата и время<input required id="time" type="datetime-local"></label>
-<label>Сколько съели<input id="amount" maxlength="60" placeholder="Например, пол-ложки"></label>
+<label>Описание порции<input id="amount" maxlength="60" placeholder="Например, пол-ложки"></label>
 <label>Как понравилось?<select id="like"><option value="">Не отмечено</option><option>😋 Понравилось</option><option>😐 Пока непонятно</option><option>🙁 Не понравилось</option></select></label>
 <label>Наблюдения<textarea id="notes" rows="2" placeholder="Что заметили и когда"></textarea></label>
 <div class="row"><button id="remove" type="button">Удалить</button><button class="green" style="flex:1">Сохранить</button></div></form></dialog>
@@ -44,7 +59,7 @@ section{min-height:150px;display:flex;align-items:center;background:linear-gradi
 <dialog id="extra"><form id="extraForm"><div class="row"><h2 id="extraTitle"></h2><button type="button" aria-label="Закрыть" onclick="document.getElementById('extra').close()">✕</button></div><div id="inputs"></div><div class="row"><button id="erase" type="button">Удалить</button><button id="ok" class="green">Сохранить</button></div></form></dialog>
 <script>
 const $=id=>document.getElementById(id),key='spoon.journal.v1',base={'Брокколи':'🥦','Морковь':'🥕','Яблоко':'🍎','Груша':'🍐','Банан':'🍌','Авокадо':'🥑','Кабачок':'🌱','Тыква':'🎃','Картофель':'🥔','Гречка':'🥣','Овсянка':'🌾','Рис':'🍚','Индейка':'🦃','Говядина':'🥩','Яйцо':'🥚','Рыба':'🐟','Йогурт':'🥛','Персик':'🍑'};
-const catalog=[{"age":"4–6 мес.","group":"Фрукты и ягоды","icon":"🍐","items":["Яблоко","Груша","Чернослив"]},{"age":"4–6 мес.","group":"Овощи и зелень","icon":"🥕","items":["Брокколи","Кабачок","Цветная капуста","Тыква","Морковь","Картофель"]},{"age":"4–6 мес.","group":"Углеводы","icon":"🌾","items":["Гречневая каша","Кукурузная каша","Рисовая каша","Овсяная каша"]},{"age":"5 мес.","group":"Жиры","icon":"🥑","items":["Подсолнечное масло","Оливковое масло","Кукурузное масло"]},{"age":"6–7 мес.","group":"Белки","icon":"🍗","items":["Кролик","Индейка","Говядина","Телятина","Перепёлка","Курица"]},{"age":"7 мес.","group":"Жиры","icon":"🥑","items":["Авокадо","Желток яйца","Сливочное масло"]},{"age":"7–8 мес.","group":"Фрукты и ягоды","icon":"🍐","items":["Абрикос","Слива","Банан","Смородина","Шиповник","Персик","Черника","Вишня"]},{"age":"7–10 мес.","group":"Углеводы","icon":"🌾","items":["Мультизлаковая каша","Пшеничная каша","Ячневая каша","Хлеб","Печенье"]},{"age":"7–11 мес.","group":"Овощи и зелень","icon":"🥕","items":["Белокочанная капуста","Стручковая фасоль","Баклажан","Зелёный горошек","Петрушка","Помидор","Сладкий перец","Укроп","Шпинат","Свёкла","Ревень"]},{"age":"8–11 мес.","group":"Белки","icon":"🍗","items":["Кефир","Биолакт","Творог","Рыба","Говяжья печень","Куриная печень"]},{"age":"9–11 мес.","group":"Фрукты и ягоды","icon":"🍐","items":["Ежевика","Инжир","Нектарин","Крыжовник","Земляника","Клубника","Жимолость","Черешня"]},{"age":"11+ мес.","group":"Углеводы","icon":"🌾","items":["Горох","Фасоль","Чечевица","Макароны"]},{"age":"12+ мес.","group":"Фрукты и ягоды","icon":"🍐","items":["Ананас","Апельсин","Дыня","Грейпфрут","Киви","Лимон","Мандарин","Помело","Хурма","Гранат","Арбуз","Виноград","Брусника","Голубика","Манго","Малина"]},{"age":"12+ мес.","group":"Овощи и зелень","icon":"🥕","items":["Кукуруза","Лук","Кинза","Огурец","Редис"]},{"age":"12+ мес.","group":"Белки","icon":"🍗","items":["Баранина","Субпродукты","Молоко","Свинина","Орехи","Сыр"]},{"age":"12+ мес.","group":"Жиры","icon":"🥑","items":["Рыба жирных сортов"]},{"age":"18+ мес.","group":"Углеводы","icon":"🌾","items":["Булгур","Киноа","Перловая каша"]},{"age":"18+ мес.","group":"Жиры","icon":"🥑","items":["Арахис","Кунжут","Семена чиа","Семена льна","Тыквенные семечки","Семена подсолнечника"]},{"age":"36+ мес.","group":"Белки","icon":"🍗","items":["Креветки","Мидии","Кальмар","Сом","Белые грибы"]},{"age":"Без срока","group":"Аллергены","icon":"🔎","items":["Коровье молоко","Куриное яйцо","Соя","Рыба","Арахис","Орехи","Пшеница","Моллюски","Ракообразные"]},{"age":"Без срока","group":"Дополнительно","icon":"🥄","items":["Йогурт"]}];
+const catalog=[{"age":"4–6 мес.","group":"Фрукты и ягоды","icon":"🍐","items":["Яблоко","Груша","Чернослив"]},{"age":"4–6 мес.","group":"Овощи и зелень","icon":"🥕","items":["Брокколи","Кабачок","Цветная капуста","Тыква","Морковь","Картофель"]},{"age":"4–6 мес.","group":"Углеводы","icon":"🌾","items":["Гречневая каша","Кукурузная каша","Рисовая каша","Овсяная каша"]},{"age":"5 мес.","group":"Жиры","icon":"🥑","items":["Подсолнечное масло","Оливковое масло","Кукурузное масло"]},{"age":"6–7 мес.","group":"Белки","icon":"🍗","items":["Кролик","Индейка","Говядина","Телятина","Перепёлка","Курица"]},{"age":"7 мес.","group":"Жиры","icon":"🥑","items":["Авокадо","Желток яйца","Сливочное масло"]},{"age":"7–8 мес.","group":"Фрукты и ягоды","icon":"🍐","items":["Абрикос","Слива","Банан","Смородина","Шиповник","Персик","Черника","Вишня"]},{"age":"7–10 мес.","group":"Углеводы","icon":"🌾","items":["Мультизлаковая каша","Пшеничная каша","Ячневая каша","Хлеб","Печенье"]},{"age":"7–11 мес.","group":"Овощи и зелень","icon":"🥕","items":["Белокочанная капуста","Стручковая фасоль","Баклажан","Зелёный горошек","Петрушка","Помидор","Сладкий перец","Укроп","Шпинат","Свёкла","Ревень"]},{"age":"8–11 мес.","group":"Белки","icon":"🍗","items":["Кефир","Биолакт","Творог","Рыба","Говяжья печень","Куриная печень"]},{"age":"9–11 мес.","group":"Фрукты и ягоды","icon":"🍐","items":["Ежевика","Инжир","Нектарин","Крыжовник","Земляника","Клубника","Жимолость","Черешня"]},{"age":"11+ мес.","group":"Углеводы","icon":"🌾","items":["Горох","Фасоль","Чечевица","Макароны"]},{"age":"12+ мес.","group":"Фрукты и ягоды","icon":"🍐","items":["Ананас","Апельсин","Дыня","Грейпфрут","Киви","Лимон","Мандарин","Помело","Хурма","Гранат","Арбуз","Виноград","Брусника","Голубика","Манго","Малина"]},{"age":"12+ мес.","group":"Овощи и зелень","icon":"🥕","items":["Кукуруза","Лук","Кинза","Огурец","Редис"]},{"age":"12+ мес.","group":"Белки","icon":"🍗","items":["Баранина","Субпродукты","Молоко","Свинина","Орехи","Сыр"]},{"age":"12+ мес.","group":"Жиры","icon":"🥑","items":["Рыба жирных сортов"]},{"age":"18+ мес.","group":"Углеводы","icon":"🌾","items":["Булгур","Киноа","Перловая каша"]},{"age":"18+ мес.","group":"Жиры","icon":"🥑","items":["Арахис","Кунжут","Семена чиа","Семена льна","Тыквенные семечки","Семена подсолнечника"]},{"age":"36+ мес.","group":"Белки","icon":"🍗","items":["Креветки","Мидии","Кальмар","Сом","Белые грибы"]},{"age":"Без срока","group":"Аллергены","icon":"🔎","items":["Коровье молоко","Куриное яйцо","Соя","Рыба","Арахис","Орехи","Пшеница","Моллюски","Ракообразные"]},{"age":"Без срока","group":"Дополнительно","icon":"🥄","items":["Йогурт"]},{"age":"12+ мес.","group":"Овощи и зелень","icon":"🥬","items":["Батат","Пастернак","Патиссон","Лук-порей","Спаржа","Брюссельская капуста","Кольраби","Репа","Мангольд","Фенхель","Базилик","Кале"]},{"age":"12+ мес.","group":"Фрукты и ягоды","icon":"🍓","items":["Папайя","Печёное яблоко","Айва","Морошка","Облепиха","Клюква","Красная смородина","Фейхоа","Шелковица","Питайя"]},{"age":"12+ мес.","group":"Углеводы","icon":"🥣","items":["Пшённая каша","Кускус","Полента","Овсяные хлопья","Ржаной хлеб","Лапша","Овсяные макароны","Гречневая лапша","Орзо","Спельта"]},{"age":"12+ мес.","group":"Белки","icon":"🍲","items":["Нут","Тофу","Маш","Белая фасоль","Красная чечевица","Хек","Минтай","Треска","Лосось","Форель","Тилапия","Пикша","Рикотта","Моцарелла","Натуральный йогурт"]}];
 for(let k of ['age','group'])for(let n of new Set(catalog.map(c=>c[k])))$(k).append(new Option(n,n));
 $('age').onchange=$('group').onchange=()=>render();
 const now=()=>{let d=new Date();return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)},norm=s=>s.trim().toLowerCase().replaceAll('ё','е'),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),date=s=>s.slice(0,10).split('-').reverse().join('.');
@@ -82,11 +97,12 @@ return [['🥄','Первая ложка',n,1],['🥦','Овощной эксп�
 }
 function dashboard(seen){
 let c=data.child,d=today(),age=ageOf(c.birth),daily=rows.filter(r=>r.time.startsWith(d)),prizes=rewards(seen),earned=prizes.filter(x=>x[2]>=x[3]);
+$('overview').innerHTML=showTotal(daily);$('menuSub').textContent=age?'По возрасту · '+age:'Выбрать возраст и блюда';
 $('today').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
 $('hello').textContent=c.name?'Привет, '+c.name+'!':'Первая ложка';
 $('bio').textContent=(age||'Заполнить профиль')+' ›';$('portrait').innerHTML=pic(c.photo,pear);
 $('stats').innerHTML=[[2,daily.length,'За сегодня'],[1,seen.size,'Продуктов'],[3,earned.length+'/'+prizes.length,'Наград']].map(([i,n,s])=>'<button onclick="go('+i+')"><strong>'+n+'</strong><small>'+s+'</small></button>').join('');
-$('recent').innerHTML=daily.slice(0,3).map((r,i)=>card('🥣',r.food,[r.time.slice(11),r.amount,r.like].filter(Boolean).join(' · '),'openForm(rows['+rows.indexOf(r)+'].food,'+rows.indexOf(r)+')')).join('')||'<div class="box">Сегодня записей пока нет.<button class="wide" onclick="openForm(\'\')">＋ Добавить приём пищи</button></div>';
+$('recent').innerHTML=daily.slice(0,3).map((r,i)=>card('🥣',r.food,[numbered(r),r.time.slice(11),detail(r)].filter(Boolean).join(' · '),'openForm(rows['+rows.indexOf(r)+'].food,'+rows.indexOf(r)+')')).join('')||'<div class="box">Сегодня записей пока нет.<button class="wide" onclick="openForm(\'\')">＋ Добавить приём пищи</button></div>';
 let next=prizes.find(x=>x[2]<x[3]),latest=data.events.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
 $('latest').innerHTML=(latest?card(pic(latest.photo,'⭐'),latest.title,date(latest.date),'milestone('+data.events.indexOf(latest)+')'):'')+(next?card(next[0],next[1],next[0]==='🎂'?'К первому дню рождения':next[2]+' из '+next[3]+' · следующая награда','go(3)'):card('🏆','Все награды открыты','Посмотреть достижения','go(3)'));
 $('awards').innerHTML='<p>Открыто '+earned.length+' из '+prizes.length+'</p><div class="duo">'+prizes.map(([i,t,v,m])=>'<div class="prize '+(v>=m?'won':'')+'"><i>'+i+'</i><b>'+t+'</b><small>'+(v>=m?'✓ Получено':i==='🎂'?(c.birth?'В первый день рождения':'Укажите дату рождения'):v+' из '+m+' продуктов')+'</small><progress aria-label="'+t+'" value="'+Math.min(v,m)+'" max="'+m+'"></progress></div>').join('')+'</div>';
@@ -160,28 +176,127 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document
 
 function render(){
 rows.sort((a,b)=>b.time.localeCompare(a.time));
-let names=new Map(catalog.flatMap(c=>c.items.map(n=>[keyOf(n),n]))),extras=[],seen=new Set(rows.map(r=>keyOf(r.food)));
-for(let r of rows)if(!names.has(keyOf(r.food))){names.set(keyOf(r.food),r.food);extras.push(r.food)}
-dashboard(seen);
+let names=new Map(catalog.flatMap(c=>c.items.map(n=>[keyOf(n),n]))),extras=[],seen=new Set(rows.flatMap(foods).map(keyOf));
+for(let f of rows.flatMap(foods))if(!names.has(keyOf(f))){names.set(keyOf(f),f);extras.push(f)}
+dashboard(seen);menuRender(seen);
 $('grid').replaceChildren();$('choices').replaceChildren();
 for(let n of names.values())$('choices').append(new Option(n,n));
 for(let c of [...catalog,{items:extras,age:'Без срока',group:'Дополнительно',icon:'🥄'}]){
 if(($('age').value&&$('age').value!=c.age)||($('group').value&&$('group').value!=c.group))continue;
 let first=true;
-for(let n of c.items){let k=keyOf(n),r=rows.find(x=>keyOf(x.food)==k);
+for(let n of c.items){let k=keyOf(n),r=rows.find(x=>foods(x).some(f=>keyOf(f)===k));
 if(!k.includes(keyOf($('q').value))||[false,!r,!!r][$('status').selectedIndex])continue;
 if(first){let h=document.createElement('h2');h.textContent=c.age+' · '+c.group;$('grid').append(h);first=false}
 let b=document.createElement('button');b.className='tile'+(r?' done':'');b.innerHTML='<span>'+(Object.hasOwn(base,n)?base[n]:c.icon)+'</span>'+esc(n)+'<small>'+(r?'✓ '+date(r.time):'Ещё не пробовали')+'</small>';b.onclick=()=>openForm(n);$('grid').append(b)}}
 if(!$('grid').children.length)$('grid').textContent='Совпадений нет. Свой продукт можно добавить кнопкой «＋ Запись».';
 $('list').replaceChildren();let last='';
 rows.forEach((r,i)=>{if(!r.time.startsWith($('day').value))return;
-if(last!=date(r.time)){last=date(r.time);let h=document.createElement('h2');h.textContent=last;$('list').append(h)}
-let b=document.createElement('button');b.className='entry';b.innerHTML='<b>'+r.time.slice(11)+'</b>'+esc(r.food)+'<small>'+esc([r.amount,r.like].filter(Boolean).join(' · '))+'</small>'+esc(r.notes);b.onclick=()=>openForm(r.food,i);$('list').append(b)});
+if(last!=date(r.time)){last=date(r.time);let h=document.createElement('h2');h.textContent=last;$('list').append(h);let t=document.createElement('small');t.className='dailyTotal';t.textContent=totals(sameDay(dayKey(r)));$('list').append(t)}
+let b=document.createElement('button');b.className='entry';b.innerHTML='<b>'+r.time.slice(11)+'</b>'+esc(r.food)+'<small>'+esc(numbered(r)+(detail(r)?' · '+detail(r):''))+'</small>'+esc(r.notes);b.onclick=()=>openForm(r.food,i);$('list').append(b)});
 if(!last)$('list').textContent='За выбранный период записей нет.'}
 const fields=['food','time','amount','like','notes'];
-function openForm(n,i=-1){edit=i;$('form').reset();$('time').max=$('time').value=now();$('food').value=n;$('remove').hidden=i<0;$('title').textContent=i<0?'Новая запись':'Изменить запись';if(i>=0)fields.forEach(k=>$(k).value=rows[i][k]);$('modal').showModal()}
+const feeds=['Еда','Грудное молоко','Молочная смесь','Еда + грудное молоко','Еда + смесь'];
+const solid=k=>![1,2].includes(k),kind=r=>Number.isInteger(r.kind)&&feeds[r.kind]?r.kind:0;
+const splitFoods=s=>s.split(/[+,;\n]/).map(s=>s.trim()).filter(Boolean);
+const foods=r=>solid(kind(r))?(r.parts===true?splitFoods(r.food):[r.food]).filter(n=>!['грудное молоко','молочная смесь','смесь','гв'].includes(norm(n))):[];
+const dayKey=r=>r.time.slice(0,10), sameDay=d=>rows.filter(r=>dayKey(r)===d);
+const rounded=n=>String(Math.round(n*100)/100).replace('.',',');
+function grams(r){
+ if(Number.isFinite(r.g)&&r.g>0)return r.g;
+ if(!solid(kind(r))||r.g!==undefined)return 0;
+ let m=r.amount.trim().match(/^(\d+(?:[.,]\d+)?)\s*(г|гр|грамм(?:ов|а)?|g)\.?$/i);return m?+m[1].replace(',','.'):0
+}
+function volume(r){return kind(r)&&Number.isFinite(r.ml)&&r.ml>0?r.ml:0}
+function totals(a){
+ let sum=f=>a.reduce((s,r)=>s+f(r),0),g=sum(grams),ml=sum(volume);
+ return (g?rounded(g)+' г':'— г')+' · '+(ml?rounded(ml)+' мл':'— мл')
+}
+function detail(r){
+ let k=kind(r),g=grams(r),ml=volume(r);
+ return [k>2?feeds[k].split(' + ')[1]:'',g?rounded(g)+' г':'',ml?rounded(ml)+' мл':'',r.g===undefined&&g?'':r.amount,r.like].filter(Boolean).join(' · ')
+}
+function numbered(r){let a=sameDay(dayKey(r));return (a.length-a.indexOf(r))+'-й приём'}
+function fullMonths(){let b=data.child.birth;return b&&b<=today()?parseInt(ageOf(b),10):null}
+let menuChoice=null,variant=0,plan=[],timer;
+const pool={
+ b:['Овсяная каша + Груша','Гречневая каша + Яблоко','Кукурузная каша + Тыква','Овсяная каша + Банан','Гречневая каша + Персик','Овсяная каша + Слива','Пшеничная каша + Груша'],
+ l:['Индейка + Кабачок','Говядина + Тыква','Курица + Брокколи','Кролик + Цветная капуста','Индейка + Морковь','Телятина + Картофель','Говядина + Кабачок'],
+ d:['Чечевица + Морковь','Курица + Тыква','Картофель + Брокколи','Индейка + Цветная капуста','Гречневая каша + Кабачок','Говядина + Морковь','Чечевица + Тыква'],
+ B:['Пшённая каша + Груша','Овсяная каша + Малина','Гречневая каша + Манго','Йогурт + Овсяная каша + Банан','Кукурузная каша + Персик','Куриное яйцо + Шпинат','Пшеничная каша + Абрикос'],
+ L:['Индейка + Батат + Брокколи','Говядина + Гречневая каша + Кабачок','Курица + Макароны + Тыква','Кролик + Картофель + Морковь','Чечевица + Тыква + Помидор','Телятина + Кускус + Цветная капуста','Индейка + Рисовая каша + Зелёный горошек'],
+ D:['Хек + Картофель + Укроп','Нут + Цветная капуста + Морковь','Курица + Гречневая каша + Свёкла','Куриное яйцо + Брокколи + Батат','Фасоль + Кабачок + Помидор','Лосось + Рисовая каша + Морковь','Индейка + Тыква + Макароны'],
+ S:['Йогурт + Груша','Творог + Персик','Банан','Йогурт + Манго','Груша','Творог + Банан','Печёное яблоко']
+};
+function makePlan(month,v,milk){
+ let a=[],add=(label,food='',k=0)=>a.push({label,food,k}),bottle=()=>add('Молочное кормление','',milk);
+ const pick=(k,step)=>pool[k][(month*step+v+Math.floor(month/7)*(step+1))%7];
+ if(month<6){bottle();add('Следующее кормление по сигналам голода','',milk);return a}
+ if(month<12){
+  bottle();
+  add('Завтрак',month===6?['Гречневая каша','Овсяная каша','Тыква','Кабачок','Брокколи','Цветная капуста','Индейка'][v]:pick('b',1),milk+2);
+  if(month<=8)bottle();
+  add(month===6?'Если уже есть второй прикорм':'Обед',month===6?pick('l',1):pick('l',2),milk+2);
+  if(month>=8)add('Ужин',pick('d',3));
+  bottle()
+ }else{
+  add('Завтрак',pick('B',1));add('Обед',pick('L',2));add('Перекус по аппетиту',pick('S',3));add('Ужин',pick('D',4));
+ }
+ return a
+}
+function menuRender(seen){
+ const age=fullMonths(),m=menuChoice??Math.min(24,age??6);
+ $('month').value=m;$('menuWho').textContent=[data.child.name||'Малыш',age===null?'Возраст не указан':ageOf(data.child.birth)].join(' · ');
+ $('menuWho').textContent+=age===null||Math.min(24,age)!==m?' · Просмотр примера':'';
+ $('milkLabel').hidden=m>=12;
+ $('variant').textContent='Вариант '+(variant+1)+' из 7';$('pickerRow').hidden=m<6;
+ $('advice').textContent=m<6?'В этом примере только грудное молоко или детская смесь. Кормите по сигналам голода, в том числе ночью. Два пункта показывают начало дня.':m<12?'Грудное молоко или смесь остаются основным питанием. Прикорм обычно начинают около 6 месяцев при готовности ребёнка. Начинайте с одного продукта, увеличивайте число приёмов постепенно. Дополнительные молочные кормления — по потребности.':'Пример с тремя основными приёмами пищи. По аппетиту можно добавить один или два перекуса. Грудное вскармливание можно продолжать.';
+ $('rules').hidden=m<6;
+ plan=makePlan(m,variant,+$('milk').value);
+ $('plan').innerHTML=plan.map(({label,food,k},i)=>{
+ let missing=splitFoods(food).filter(n=>!seen.has(keyOf(n)));
+ return '<article class="meal"><div class="row"><b>'+(i+1)+'-й приём</b><button class="link" onclick="fromMenu('+i+')">Записать ›</button></div><small>'+label+'</small><strong>'+(food||feeds[k])+'</strong>'+(k>2?'<small>По аппетиту — '+feeds[k-2].toLowerCase()+'</small>':'')+(missing.length?'<div class="newFood">Нет в дневнике · '+missing.join(', ')+'</div>':food?'<small>✓ Все продукты знакомы по дневнику</small>':'')+'</article>'
+ }).join('');
+}
+function fromMenu(i){let p=plan[i];openForm(p.food,-1,p.k)}
+function showTotal(list){
+ let g=list.reduce((s,r)=>s+grams(r),0),ml=list.reduce((s,r)=>s+volume(r),0);
+ return '<div class="duo"><div><small>Еда</small><strong>'+(g?rounded(g)+' г':'—')+'</strong></div><div><small>Молоко и смесь</small><strong>'+(ml?rounded(ml)+' мл':'—')+'</strong></div></div><small>Сумма указанных порций · без норм</small>'
+}
+function updateMealType(){
+ let k=+$('kind').value;$('foodFields').hidden=!solid(k);$('food').required=solid(k);$('food').disabled=$('grams').disabled=!solid(k);$('volumeLabel').hidden=!k;$('ml').disabled=!k;
+ $('volumeText').textContent=k===1||k===3?'Сцеженное молоко, мл · если известно':'Смесь, мл · если известно';
+}
+function openForm(n,i=-1,k=0){
+ edit=i;$('form').reset();let row=rows[i];$('time').max=$('time').value=now();
+ if(i<0&&page===2&&$('day').value&&$('day').value<today())$('time').value=$('day').value+now().slice(10);
+ $('food').value=n;$('remove').hidden=i<0;$('title').textContent=i<0?'Новый приём':'Изменить приём';
+ if(row){fields.forEach(id=>$(id).value=row[id]);k=kind(row);if(!solid(k))$('food').value='';$('grams').value=grams(row)||'';$('ml').value=volume(row)||'';if(row.g===undefined&&grams(row))$('amount').value=''}
+ $('kind').value=k;updateMealType();$('modal').showModal();$('modal').scrollTop=0
+}
+function celebrate(items){
+ clearTimeout(timer);$('flavor').textContent=items.join(' · ');$('cheer').hidden=false;
+ timer=setTimeout(()=>$('cheer').hidden=true,3300)
+}
+$('kind').onchange=updateMealType;
+$('form').onsubmit=e=>{
+ e.preventDefault();let r=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()])),k=+$('kind').value;
+ let single=rows[edit],unchanged=single&&single.parts!==true&&single.food===r.food;
+ r.kind=k;r.parts=!unchanged;r.g=solid(k)?Number($('grams').value):0;r.ml=k?Number($('ml').value):0;
+ if(!solid(k))r.food=feeds[k];
+ if(solid(k)&&!foods(r).length&&r.food.trim())return alert('Для молока или смеси выберите вид кормления вверху формы.');
+ let list=foods(r);if(solid(k)&&(!list.length||!r.food.trim()))return $('food').focus();
+ let familiar=new Set(rows.flatMap(foods).map(keyOf)),fresh=[...new Map(list.filter(f=>!familiar.has(keyOf(f))).map(f=>[keyOf(f),f])).values()];
+ let next=rows.slice();next[edit<0?rows.length:edit]=r;
+ if(write(key,next)){rows=next;$('modal').close();$('q').value='';$('status').selectedIndex=0;if(page===2&&$('day').value)$('day').value=dayKey(r);render();if(fresh.length)celebrate(fresh)}
+};
+for(let i=0;i<=24;i++)$('month').append(new Option(i===0?'До 1 месяца':i===24?'24 мес. и старше':i+' мес.',String(i)));
+$('month').onchange=()=>{menuChoice=+$('month').value;variant=0;render()};
+$('milk').onchange=()=>{try{localStorage.setItem('spoon.milk',$('milk').value)}catch{}render()};
+try{if(localStorage.getItem('spoon.milk')==='2')$('milk').value='2'}catch{}
+$('byAge').onclick=()=>{menuChoice=null;variant=0;render()};
+$('swap').onclick=()=>{variant=(variant+1)%7;render()};
+$('cheer').onclick=()=>$('cheer').hidden=true;
 
-$('form').onsubmit=e=>{e.preventDefault();let r=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]));if(!r.food)return $('food').focus();let next=rows.slice();next[edit<0?rows.length:edit]=r;if(write(key,next)){rows=next;$('modal').close();$('q').value='';$('status').selectedIndex=0;$('day').value='';render()}};
 $('remove').onclick=()=>{if(confirm('Удалить эту запись?')){let next=rows.filter((_,i)=>i!==edit);if(write(key,next)){rows=next;$('modal').close();render()}}};
 $('closeBtn').onclick=()=>$('modal').close();$('add').onclick=()=>openForm(page===1?$('q').value:'');
 $('day').onchange=$('q').oninput=$('status').onchange=render;$('all').onclick=()=>{$('day').value='';render()};
@@ -191,7 +306,7 @@ $('importTop').onclick=()=>$('file').click();$('saveTop').onclick=()=>$('backup'
 function unavailable(){$('ready').textContent='Офлайн-доступ не подтверждён. Откройте страницу в Safari с интернетом.'}
 if('serviceWorker' in navigator){
 navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async r=>{
-let c=await caches.open('spoon-v2');if(await c.match('./index.html'))$('ready').textContent='✓ Дневник доступен без сети';else unavailable()
+let c=await caches.open('spoon-v21');if(await c.match('./index.html'))$('ready').textContent='✓ Дневник доступен без сети';else unavailable()
 }).catch(unavailable)
 }else unavailable()
 </script></html>
