@@ -40,7 +40,7 @@ nav button{font-size:clamp(9px,2.65vw,12px);letter-spacing:-.3px}nav{gap:0;paddi
 #undo101{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap;box-shadow:0 4px 15px #0002}
 </style><body>
 <header><span>🥄 Первая ложка</span><button class="green" id="add">＋ Запись</button></header>
-<p id="warn" role="alert"></p>
+<button hidden class="wide" id="mode110" onclick="go(4);$('familyPanel').open=true">Семья</button><p id="warn" role="alert"></p>
 <main id="p0">
 <section><div><small id="today"></small><h1 id="hello"></h1><button id="bio" onclick="go(4)"></button></div><button id="portrait" aria-label="Открыть профиль" onclick="go(4)"><svg viewBox="0 0 180 170" aria-hidden="true"><g transform="rotate(12 90 90)"><path d="M92 49Q88 26 102 11" stroke="#67472f" fill="none" stroke-width="7" stroke-linecap="round"/><path d="M93 38Q55 47 45 9Q85 3 93 38" fill="#418160"/><path d="M90 36C47 36 66 66 33 101C-16 181 179 198 152 108C139 81 129 78 124 59Q119 35 90 36" fill="#b4ce56"/><g fill="#283c2b"><circle cx="70" cy="104" r="5"/><circle cx="113" cy="104" r="5"/></g><path d="M83 112q9 13 18 0" fill="none" stroke="#283c2b" stroke-width="4" stroke-linecap="round"/><g fill="#ff967b"><ellipse cx="55" cy="116" rx="10" ry="6"/><ellipse cx="128" cy="116" rx="10" ry="6"/></g></g></svg></button></section>
 <div class="stats" id="stats"></div><div id="overview"></div><button id="menuCard" onclick="go(5)" class="card"><span>🍽️</span><div>Меню на день<small id="menuSub"></small></div></button>
@@ -53,7 +53,36 @@ nav button{font-size:clamp(9px,2.65vw,12px);letter-spacing:-.3px}nav{gap:0;paddi
 <main hidden id="p2"><h1>Дневник</h1><div id="history"><div class="row"><input type="date" id="day" aria-label="Дата"><button id="all">Все дни</button></div><div id="list"></div></div>
 </main>
 <main hidden id="p3"><h1>Достижения</h1><button class="wide" onclick="reset101()">Сбросить награды</button><button id="restore101" class="wide" onclick="set22({muted:[]})">Вернуть все награды</button><small>Сброшенные награды закрыты до ручного возврата. Дневник и события сохраняются.</small><details id="collection22"></details><div id="awards"></div><h2>Первые события</h2><small>Нажмите на событие, чтобы добавить дату, фото или заметку.</small><div id="moments"></div><button onclick="milestone(-1)" class="wide">＋ Своё событие</button></main>
-<main hidden id="p4"><h1>Профиль</h1><details id="looks101"><summary>🎨 Персонализация</summary>
+<main hidden id="p4"><h1>Профиль</h1><details class="box" id="familyPanel">
+<summary><b>Семья · Telegram</b></summary>
+<p id="cloudStatus" role="status">Открыт личный дневник. Записи хранятся на этом устройстве.</p>
+<div id="sign110"><small>Создайте общий дневник или присоединитесь по приглашению. Вход сам по себе не передаёт записи семье.</small><button class="wide" id="telegram110">Подготовить вход через Telegram</button><small>После перезапуска потребуется вход и ключ семьи. Храните ключ в менеджере паролей.</small></div>
+<div hidden id="recovery110"><label>Сохраните ключ семьи в менеджере паролей, затем повторно нажмите «Создать семью»<textarea id="pending110" readonly rows="2"></textarea></label></div><div hidden id="new110">
+<label>Как вас называть в семье<input maxlength="40" id="alias110" placeholder="Например, Папа"></label>
+<p>Можно начать с пустого дневника или поместить в семью зашифрованную копию записей, профиля и фото. Все участники получат доступ для чтения и редактирования.</p>
+<label><input type="checkbox" id="include110"> Включить личный дневник и фотографии</label>
+<button class="wide" id="create110">Создать семью</button>
+<label>Одноразовое приглашение<input type="password" id="joinCode110" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<button class="wide" id="join110">Присоединиться</button>
+</div>
+<div hidden id="member110">
+<p id="role110"></p><div id="people110"></div>
+<div hidden id="unlock110"><label>Ключ семьи<input type="password" autocomplete="off" autocapitalize="off" spellcheck="false" id="secret110"></label><button class="wide" id="open110">Открыть семейный дневник</button></div>
+<div hidden id="tools110">
+<small>Изменения сохраняются на этом устройстве. После правок отправьте их семье. Для получения чужих правок нажмите «Загрузить».</small>
+<button class="wide" id="push110">Отправить изменения семье</button>
+<button class="wide" id="pull110">Загрузить версию семьи</button>
+<button class="wide" onclick="$('backup').click()">Скачать копию перед заменой</button>
+<button class="wide" id="show110">Показать ключ восстановления</button>
+<div id="admin110" hidden><button class="wide" id="invite110">Пригласить на 15 минут</button><button class="wide" id="revoke110">Отозвать приглашение</button></div>
+<div hidden id="share110"><p id="label110"></p><textarea id="code110" readonly rows="4" aria-label="Секретный код"></textarea><button class="wide" id="copy110">Скопировать</button><button class="wide" onclick="hideCode110()">Скрыть</button></div>
+</div>
+<details><summary>Последние действия</summary><div id="activity110"></div></details>
+</div>
+<button class="wide" hidden id="logout110">Выйти в личный дневник</button>
+</details>
+
+<details id="looks101"><summary>🎨 Персонализация</summary>
 <label>Тема<select id="theme101" onchange="change101('theme',this.value)"><option value="auto">Как на iPhone</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label>
 <h2>Цвет приложения</h2><div class="ap101" id="palette101"></div>
 <h2>Персонаж на главной</h2><div class="ap101" id="hero101"></div><button class="link" onclick="change101('hero',-1)">Вернуть фото или обычную грушу</button>
@@ -68,7 +97,7 @@ nav button{font-size:clamp(9px,2.65vw,12px);letter-spacing:-.3px}nav{gap:0;paddi
 <h2>Данные и настройки</h2><details id="transfer"><summary>Установка и перенос записей</summary><p>В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить». Если есть переключатель «Открывать как веб-приложение», включите его.</p><p>Откройте новую иконку и загрузите JSON из старой версии. Для переноса из FirstSpoon выберите там «Данные» → «Сохранить в Файлы».</p><button id="importTop">Загрузить копию</button> <button id="saveTop">Скачать копию</button></details><div id="ready" role="status">Проверяем доступ без сети…</div>
 <footer>Записи и фотографии хранятся на этом устройстве. Копия содержит все данные, включая фото. Храните её в личной папке. Регулярно сохраняйте копию в «Файлы», особенно перед удалением приложения или очисткой данных Safari.<br>
 <button id="backup">Скачать копию</button><button id="restore">Загрузить копию</button><input type="file" id="file" accept=".json" hidden></footer>
-<small>Первая ложка · 1.0.1</small></main>
+<small>Первая ложка · 1.1.0</small></main>
 <main id="p5" hidden><h1>Меню на день</h1><p id="menuWho"></p><div class="row"><input type="date" id="calendar101" aria-label="Дата плана" onchange="dateOffset101(this.value)"><button onclick="select22(0)">Сегодня</button></div><div class="row"><button onclick="select22(offset22-7)">‹ Неделя</button><button onclick="select22(offset22+7)">Неделя ›</button></div><div id="week22"></div><section id="summary22"><b id="progress22"></b><small id="countdown"></small></section>
 <div class="row"><select id="month" aria-label="Возраст для меню"></select><button id="byAge">По профилю</button></div>
 <label id="milkLabel">Молочное кормление<select id="milk"><option value="1">Грудное молоко</option><option value="2">Молочная смесь</option><option value="3">Смешанное</option></select></label>
@@ -106,11 +135,11 @@ function validate(a){
 if(a.calendar!==undefined&&(!a.calendar||typeof a.calendar!=='object'||Array.isArray(a.calendar)||!Object.entries(a.calendar).every(([d,list])=>validDate(d)&&Array.isArray(list)&&list.every(p=>p&&typeof p.role==='string'&&typeof p.id==='string'&&typeof p.food==='string'&&Number.isInteger(p.k)&&p.k>=0&&p.k<=4&&typeof p.time==='string'&&/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(p.time)))))throw Error();
 
 const str=v=>typeof v==='string',photo=v=>v===''||str(v)&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(v),pair=v=>[v.weight,v.height].every(x=>x===''||str(x)&&numeric(x)),c=a.child;
-if(!str(c.name)||!str(c.sex)||!photo(c.photo)||!pair(c)||c.birth&&!validDate(c.birth)||!str(c.birth)||!Array.isArray(a.sizes)||!a.sizes.every(v=>validDate(v.date)&&pair(v))||!Array.isArray(a.events)||!a.events.every(v=>validDate(v.date)&&str(v.title)&&str(v.notes)&&photo(v.photo)))throw Error();
+if(a.muted!==undefined&&(!Array.isArray(a.muted)||a.muted.some(k=>!str(k))))throw Error();if(!str(c.name)||!str(c.sex)||!photo(c.photo)||!pair(c)||c.birth&&!validDate(c.birth)||!str(c.birth)||!Array.isArray(a.sizes)||!a.sizes.every(v=>validDate(v.date)&&pair(v))||!Array.isArray(a.events)||!a.events.every(v=>validDate(v.date)&&str(v.title)&&str(v.notes)&&photo(v.photo)))throw Error();
 return a
 }
 try{rows=parse(localStorage.getItem(key)??'[]');data=validate(JSON.parse(localStorage.getItem(metaKey)??JSON.stringify(empty())))}catch{locked=true;$('warn').textContent='Ошибка чтения данных. Сохранение остановлено, чтобы защитить записи. Не очищайте данные сайта.'}
-function write(k,v){if(locked){alert('Запись заблокирована из-за ошибки чтения.');return false}try{localStorage.setItem(k,JSON.stringify(v));if(k===key||k===metaKey){undo101=null;$('undo101').hidden=true}return true}catch{alert('Не удалось сохранить. Проверьте свободное место или уберите фото.');return false}}
+function write(k,v){if(f110.active&&(k===key||k===metaKey))return familyWrite110(k,v);if(locked){alert('Запись заблокирована из-за ошибки чтения.');return false}try{localStorage.setItem(k,JSON.stringify(v));if(k===key||k===metaKey){undo101=null;$('undo101').hidden=true}return true}catch{alert('Не удалось сохранить. Проверьте свободное место или уберите фото.');return false}}
 function go(n){page=n;document.querySelectorAll('main').forEach((m,i)=>m.hidden=n!==i);document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-current',i===n?'page':'false')});render();window.scrollTo(0,0)}
 function ageOf(b,d=today()){
 if(!b||b>d)return '';
@@ -198,7 +227,7 @@ if(locked)return alert('Данные повреждены. Не заменяйт
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,rows,data})],{type:'application/json'}));a.download='FirstSpoon-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
 $('restore').onclick=()=>$('file').click();
 function unpack(raw){let x=JSON.parse(raw.replace(/^\uFEFF/,''));if(Array.isArray(x))return {list:parse(JSON.stringify(x)),meta:null};if(x.version!==2)throw Error();return {list:parse(JSON.stringify(x.rows)),meta:validate(x.data)}}
-$('file').onchange=async e=>{try{
+$('file').onchange=async e=>{if(f110.active){e.target.value='';return alert('Импорт доступен в личном дневнике. Выйдите из семейного режима.')} try{
 let {list,meta}=unpack(await e.target.files[0].text());
 if(locked||!confirm((meta?'Заменить дневник, профиль, замеры и события?':'Заменить только записи о прикорме? Профиль, замеры и события сохранятся.')+' Записей в копии: '+list.length))return;
 let old=localStorage.getItem(key);if(!write(key,list))return;
@@ -496,13 +525,185 @@ $('cheer').onclick=()=>$('cheer').hidden=true;
 $('remove').onclick=()=>{if(confirm('Удалить эту запись?')){let next=rows.filter((_,i)=>i!==edit);if(write(key,next)){remember101(key,rows);rows=next;$('modal').close();render()}}};
 $('closeBtn').onclick=()=>$('modal').close();$('add').onclick=()=>openForm(page===1?$('q').value:'');
 $('day').onchange=$('q').oninput=$('status').onchange=render;$('all').onclick=()=>{$('day').value='';render()};
-style101();go(0);
+// No server secrets in the browser. The release builder injects only public configuration.
+const api110='https://cirmhlmgucfjklgxwagu.supabase.co/functions/v1/family',bot110='9107134931';
+const f110={token:'',group:null,active:false,secret:'',rev:0,dirty:false,busy:false};
+const bytes110=new TextEncoder();
+function enc110(bytes){
+ let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ return btoa(s).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+}
+function dec110(s){return Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))}
+const secret110gen=()=>enc110(crypto.getRandomValues(new Uint8Array(32)));
+async function inviteHash110(code){
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes110.encode(code))),x=>x.toString(16).padStart(2,'0')).join('')
+}
+async function crypt110(secret,value,read=false){
+ if(!/^[A-Za-z0-9_-]{43}$/.test(secret))throw Error('Проверьте ключ семьи.');
+ const key=await crypto.subtle.importKey('raw',dec110(secret),'AES-GCM',false,['encrypt','decrypt']);
+ const raw=read?dec110(value):bytes110.encode(value);
+ const iv=read?raw.slice(0,12):crypto.getRandomValues(new Uint8Array(12));
+ const opts={name:'AES-GCM',iv,additionalData:bytes110.encode('FirstSpoon/1')};
+ if(read)return new TextDecoder().decode(await crypto.subtle.decrypt(opts,key,raw.slice(12)));
+ if(raw.length>4499900)throw Error('Для отправки уменьшите объём фото. Дневник превышает 4,49 МБ.');
+ const encrypted=new Uint8Array(await crypto.subtle.encrypt(opts,key,raw));
+ const packed=new Uint8Array(12+encrypted.length);packed.set(iv);packed.set(encrypted,12);return enc110(packed)
+}
+const note110=t=>$('cloudStatus').textContent=t;
+async function apiCall110(action,other={}){
+ const headers={'Content-Type':'application/json'};
+ if(f110.token)headers.Authorization='Bearer '+f110.token;
+ let response;
+ try{response=await fetch(api110,{method:'POST',headers,body:JSON.stringify({action,...other}),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(25000)})}catch{throw Error('Нет связи. Локальные данные сохранены. Повторите позже.')}
+ if(!response.ok)throw Error(({401:'Войдите заново через Telegram.',403:'Нет доступа или приглашение истекло.',409:'В семье уже есть другая версия. Скачайте свою копию перед загрузкой общей.',413:'Слишком большой дневник.',429:'Слишком много запросов. Попробуйте через минуту.'})[response.status]||'Сервис временно недоступен.');
+ return response.json()
+}
+const snapshot110=()=>JSON.stringify({version:2,rows,data});
+const draftKey110=()=> 'spoon.family.110.'+f110.group.family;
+function mark110(){
+ let visited=false;try{visited=localStorage.getItem('spoon.family.used')==='yes'}catch{}
+ $('mode110').hidden=!f110.active&&!visited;
+ $('mode110').textContent=!f110.active?'Личный дневник · открыть семейный ›':f110.dirty?'Семья · есть неотправленные правки ›':'Семейный дневник ›';
+ $('push110').disabled=!f110.dirty
+}
+function persist110(list,meta,rev,dirty){
+ let k=draftKey110(),old=localStorage.getItem(k);
+ if(old!==f110.previous)throw Error('Дневник изменён в другой вкладке. Войдите заново.');
+ const raw=JSON.stringify({version:2,rows:list,data:meta,rev,dirty});
+ localStorage.setItem(k,raw);f110.previous=raw;f110.rev=rev;f110.dirty=dirty;mark110()
+}
+function familyWrite110(k,v){
+ if(f110.busy){alert('Дождитесь окончания синхронизации.');return false}
+ try{persist110(k===key?v:rows,k===metaKey?v:data,f110.rev,true);undo101=null;$('undo101').hidden=true;note110('Есть неотправленные правки.');return true}
+ catch(e){alert('Не удалось сохранить. Проверьте свободное место и другие вкладки.');return false}
+}
+function hideCode110(){$('code110').value='';$('share110').hidden=true}
+function share110(text,caption){$('label110').textContent=caption;$('code110').value=text;$('share110').hidden=false}
+function panel110(){
+ const g=f110.group;
+ $('sign110').hidden=!!f110.token;$('logout110').hidden=!f110.token;
+ $('new110').hidden=!f110.token||!!g;$('member110').hidden=!g;
+ $('unlock110').hidden=f110.active;$('tools110').hidden=!f110.active;
+ $('admin110').hidden=!g?.admin;mark110();
+ if(!g)return;
+ $('role110').textContent=(g.admin?'Администратор':'Участник')+' · версия семьи '+g.rev;
+ $('people110').replaceChildren();$('activity110').replaceChildren();
+ for(const m of g.members){
+  let row=document.createElement('div');row.className='row';row.textContent=m.nickname+(m.admin?' · администратор':'');
+  if(g.admin&&!m.admin){
+   let b=document.createElement('button');b.textContent='Убрать';
+   b.onclick=()=>busy110(async()=>{if(confirm('Закрыть доступ для '+m.nickname+'? Скачанные копии останутся у участника.')){f110.group=await apiCall110('remove',{id:m.id});hideCode110();panel110()}});row.append(b)
+  }
+  $('people110').append(row)
+ }
+ for(const v of g.history){
+  let row=document.createElement('p');row.textContent=new Date(v.happened).toLocaleString('ru-RU')+' · '+v.actor+' · '+({save:'обновление дневника',create:'создание семьи',invite:'новое приглашение',join:'вступление',remove:'удаление участника',revoke:'отзыв приглашения'})[v.action];$('activity110').append(row)
+ }
+}
+function replace110(raw,rev,dirty,writeLocal){
+ const {list,meta}=unpack(raw);if(document.querySelector?.('dialog[open]'))throw Error('Закройте форму и повторите загрузку.');if(!meta||!Number.isInteger(rev))throw Error('Неизвестный формат.');
+ if(writeLocal)persist110(list,meta,rev,dirty);
+ try{localStorage.setItem('spoon.family.used','yes')}catch{}
+ f110.active=true;f110.dirty=dirty;f110.rev=rev;rows=list;data=meta;undo101=null;$('undo101').hidden=true;$('cheer').hidden=true;
+ $('q').value='';$('day').value='';menuChoice=null;offset22=0;panel110();go(4);$('familyPanel').open=true
+}
+async function load110(secret,initial){
+ const g=await apiCall110('read');
+ if(g.family!==f110.group.family)throw Error('Семья изменилась.');
+ let raw;try{raw=await crypt110(secret,g.payload,true)}catch{throw Error('Ключ семьи не подошёл.')}
+ delete g.payload;f110.group=g;
+ if(initial)f110.previous=localStorage.getItem(draftKey110());
+ const local=f110.previous?JSON.parse(f110.previous):null;
+ if(local?.dirty&&initial){
+  replace110(f110.previous,local.rev,true,false);note110('Открыт ваш неотправленный черновик.')
+ }else{
+  replace110(raw,g.rev,false,true);note110('Открыт семейный дневник. Личный сохранён отдельно.')
+ }
+ f110.secret=secret;$('secret110').value='';$('joinCode110').value='';
+}
+async function busy110(fn){
+ if(f110.busy||locked)return;
+ f110.busy=true;
+ try{await fn()}catch(e){note110(e.message||'Ошибка синхронизации.')}finally{f110.busy=false}
+}
+function hook110(id,fn){$(id).onclick=()=>busy110(fn)}
+function nickname110(){let n=$('alias110').value.trim();if(!n)throw Error('Введите имя для семьи.');return n}
+function setup110(){
+ mark110();
+ if(!/^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/family$/.test(api110)||!/^\d+$/.test(bot110)){
+  $('telegram110').disabled=true;note110('Предпросмотр 1.1.0. Telegram и сервер пока не подключены. Дневник работает локально.');return
+ }
+ let nonce='',validUntil=0;
+ hook110('telegram110',async()=>{
+  if(!nonce||Date.now()>validUntil){
+   note110('Подключаем Telegram…');
+   if(!window.Telegram?.Login)await new Promise((ok,no)=>{
+    let script=document.createElement('script');script.src='https://oauth.telegram.org/js/telegram-login.js';
+    const timer=setTimeout(()=>no(Error('Telegram не отвечает. Проверьте соединение и повторите.')),20000);
+    script.onload=()=>{clearTimeout(timer);ok()};script.onerror=()=>{clearTimeout(timer);no(Error('Не удалось загрузить вход Telegram.'))};document.head.append(script)
+   });
+   if(typeof window.Telegram?.Login?.auth!=='function')throw Error('Не удалось открыть Telegram. Попробуйте снова.');
+   nonce=(await apiCall110('challenge')).nonce;validUntil=Date.now()+240000;
+   $('telegram110').textContent='Войти через Telegram';note110('Нажмите ещё раз, чтобы открыть Telegram.');return
+  }
+  const opts={client_id:Number(bot110),lang:'ru',scope:[],nonce};nonce='';$('telegram110').textContent='Подготовить вход через Telegram';
+  note110('Подтвердите вход в Telegram. Если окно не открылось, разрешите всплывающие окна для сайта.');
+  Telegram.Login.auth(opts,res=>busy110(async()=>{
+   if(f110.token)return;if(!res?.id_token)throw Error('Вход отменён.');
+   f110.token=(await apiCall110('login',{token:res.id_token})).token;
+   const g=await apiCall110('status').catch(e=>{f110.token='';throw e});f110.group=g.family?g:null;panel110();
+   note110(g.family?'Введите ключ для этого устройства.':'Выберите создание семьи или вход по приглашению.')
+  }))
+ });
+ hook110('create110',async()=>{
+  let nickname=nickname110(),include=$('include110').checked;
+  if($('recovery110').hidden&&!confirm(include?'Передать семье зашифрованную копию личного дневника, включая фото?':'Создать пустой семейный дневник?'))return;
+  if($('recovery110').hidden){$('pending110').value=secret110gen();$('recovery110').hidden=false;note110('Сохраните ключ и нажмите «Создать семью» повторно.');return}let secret=$('pending110').value,payload=await crypt110(secret,include?snapshot110():JSON.stringify({version:2,rows:[],data:empty()}));
+  $('secret110').value=secret;
+  $('pending110').value=secret;$('recovery110').hidden=false;
+  if(!confirm('Ключ сохранён? '+(include?'В семью войдут личные записи и фото.':'Будет создан пустой дневник.')+' Без ключа восстановление невозможно.'))return;
+  f110.group=await apiCall110('create',{nickname,payload});panel110();await load110(secret,true);
+  share110(secret,'Сохраните ключ в менеджере паролей. Он понадобится для повторного входа.');$('recovery110').hidden=true;$('pending110').value=''
+ });
+ hook110('join110',async()=>{ $('recovery110').hidden=true;$('pending110').value='';
+  let nickname=nickname110(),code=$('joinCode110').value.trim();
+  if(!/^FS1\.[\w-]{43}\.[\w-]{43}$/.test(code))throw Error('Проверьте код приглашения.');
+  if(!confirm('Вступить в семью под именем '+nickname+'? Личные записи останутся отдельно.'))return;
+  $('secret110').value=code.split('.')[2];f110.group=await apiCall110('join',{nickname,digest:await inviteHash110(code)});panel110();await load110(code.split('.')[2],true);
+  share110(f110.secret,'Сохраните ключ для следующих входов в менеджере паролей.')
+ });
+ hook110('open110',()=>load110($('secret110').value.trim(),true));
+ hook110('pull110',async()=>{
+  if(f110.dirty&&!confirm('Заменить местные правки версией семьи? Сначала скачайте копию для сохранения правок.'))return;
+  await load110(f110.secret,false)
+ });
+ hook110('push110',async()=>{
+  const payload=await crypt110(f110.secret,snapshot110());
+  let {rev}=await apiCall110('save',{payload,rev:f110.rev});
+  persist110(rows,data,rev,false);f110.group.rev=rev;panel110();note110('Правки отправлены семье.')
+ });
+ hook110('invite110',async()=>{
+  let code='FS1.'+secret110gen()+'.'+f110.secret;
+  f110.group=await apiCall110('invite',{digest:await inviteHash110(code)});panel110();
+  share110(code,'Одноразовый код на 15 минут. Он содержит ключ семьи. Передайте только доверенному человеку.')
+ });
+ hook110('revoke110',async()=>{f110.group=await apiCall110('revoke');hideCode110();panel110();note110('Приглашение отозвано.')});
+ hook110('show110',()=>share110(f110.secret,'Личный ключ семьи. Храните в менеджере паролей.'));
+ hook110('copy110',async()=>{await navigator.clipboard.writeText($('code110').value);note110('Скопировано. Не публикуйте код.')});
+ hook110('logout110',async()=>{
+  if(!confirm('Выйти? Для нового входа понадобится ключ семьи. Неотправленный черновик останется на устройстве.'))return;
+  try{await apiCall110('logout')}finally{if(f110.active&&!f110.dirty&&localStorage.getItem(draftKey110())===f110.previous)localStorage.removeItem(draftKey110());hideCode110();$('pending110').value='';$('secret110').value='';$('joinCode110').value='';location.reload()}
+ })
+}
+
+
+style101();go(0);setup110();
 $('importTop').onclick=()=>$('file').click();$('saveTop').onclick=()=>$('backup').click();
 
 function unavailable(){$('ready').textContent='Офлайн-доступ не подтверждён. Откройте страницу в Safari с интернетом.'}
 if('serviceWorker' in navigator){
 navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async r=>{
-let c=await caches.open('spoon-v101');if(await c.match('./index.html'))$('ready').textContent='✓ Дневник доступен без сети';else unavailable()
+let c=await caches.open('spoon-v110');if(await c.match('./index.html'))$('ready').textContent='✓ Дневник доступен без сети';else unavailable()
 }).catch(unavailable)
 }else unavailable()
 </script></html>
