@@ -56,7 +56,7 @@ nav button{font-size:clamp(9px,2.65vw,12px);letter-spacing:-.3px}nav{gap:0;paddi
 <main hidden id="p4"><h1>Профиль</h1><details class="box" id="familyPanel">
 <summary><b>Семья · Telegram</b></summary>
 <p id="cloudStatus" role="status">Открыт личный дневник. Записи хранятся на этом устройстве.</p>
-<div id="sign110"><small>Откройте существующую семью, создайте общий дневник или присоединитесь по приглашению. Вход сам по себе не передаёт записи семье.</small><button class="wide" id="telegram110">Подготовить вход через Telegram</button><small>Для первого запуска в боте войдите здесь через Telegram на iPhone. На этом устройстве вход действует до 12 часов.</small></div>
+<div id="sign110"><small>Откройте существующую семью, создайте общий дневник или присоединитесь по приглашению. Вход сам по себе не передаёт записи семье.</small><label><input id="remember121" type="checkbox"> Запомнить меня на этом устройстве</label><small>На личном iPhone вход продлевается при открытии на 30 дней. Без галочки — до закрытия окна или до 12 часов.</small><button class="wide" id="telegram110">Подготовить вход через Telegram</button><small>Для первого запуска в боте войдите здесь через Telegram на iPhone. Если окно входа выдаёт ошибку, откройте «Семья» через меню настроенного бота Telegram.</small></div>
 <div hidden id="new110">
 <label>Как вас называть в семье<input maxlength="40" id="alias110" placeholder="Например, Папа"></label>
 <p>Можно начать с пустого дневника или поместить в семью зашифрованную копию записей, профиля и фото. Сервер хранит ключ и может расшифровать записи. Все участники получат доступ для чтения и редактирования.</p>
@@ -87,7 +87,7 @@ nav button{font-size:clamp(9px,2.65vw,12px);letter-spacing:-.3px}nav{gap:0;paddi
 </div>
 <details><summary>Последние действия</summary><div id="activity110"></div></details>
 </div>
-<button class="wide" hidden id="logout110">Выйти в личный дневник</button>
+<button class="wide" hidden id="all121">Завершить все мои сеансы</button><button class="wide" hidden id="logout110">Выйти в личный дневник</button>
 </details>
 
 
@@ -107,7 +107,7 @@ nav button{font-size:clamp(9px,2.65vw,12px);letter-spacing:-.3px}nav{gap:0;paddi
 <h2>Данные и настройки</h2><details id="transfer"><summary>Установка и перенос записей</summary><p>В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить». Если есть переключатель «Открывать как веб-приложение», включите его.</p><p>Откройте новую иконку и загрузите JSON из старой версии. Для переноса из FirstSpoon выберите там «Данные» → «Сохранить в Файлы».</p><button id="importTop">Загрузить копию</button> <button id="saveTop">Скачать копию</button></details><div id="ready" role="status">Проверяем доступ без сети…</div>
 <footer>Записи и фотографии хранятся на этом устройстве. Копия содержит все данные, включая фото. Храните её в личной папке. Регулярно сохраняйте копию в «Файлы», особенно перед удалением приложения или очисткой данных Safari.<br>
 <button id="backup">Скачать копию</button><button id="restore">Загрузить копию</button><input type="file" id="file" accept=".json" hidden></footer>
-<small>Первая ложка · 1.2.0</small></main>
+<small>Первая ложка · 1.2.1</small></main>
 <main id="p5" hidden><h1>Меню на день</h1><p id="menuWho"></p><div class="row"><input type="date" id="calendar101" aria-label="Дата плана" onchange="dateOffset101(this.value)"><button onclick="select22(0)">Сегодня</button></div><div class="row"><button onclick="select22(offset22-7)">‹ Неделя</button><button onclick="select22(offset22+7)">Неделя ›</button></div><div id="week22"></div><section id="summary22"><b id="progress22"></b><small id="countdown"></small></section>
 <div class="row"><select id="month" aria-label="Возраст для меню"></select><button id="byAge">По профилю</button></div>
 <label id="milkLabel">Молочное кормление<select id="milk"><option value="1">Грудное молоко</option><option value="2">Молочная смесь</option><option value="3">Смешанное</option></select></label>
@@ -566,7 +566,7 @@ async function apiCall110(action,other={}){
  let response;
  try{response=await fetch(api110,{method:'POST',headers,body:JSON.stringify({action,...other}),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(25000)})}catch{throw Error('Нет связи. Локальные данные сохранены. Повторите позже.')}
  if(response.status===401&&f110.token){
-  try{sessionStorage.removeItem(session120)}catch{}
+  await forget121();
   throw Error('Сеанс истёк. Закройте приложение и войдите снова. Черновик останется на устройстве.')
  }
  if(!response.ok)throw Error(({401:'Войдите заново через Telegram.',403:'Нет доступа или приглашение истекло.',409:'В семье уже есть другая версия. Скачайте свою копию перед загрузкой общей.',413:'Слишком большой дневник.',429:'Слишком много запросов. Попробуйте через минуту.'})[response.status]||'Сервис временно недоступен.');
@@ -595,7 +595,7 @@ function hideCode110(){$('code110').value='';$('share110').hidden=true}
 function share110(text,caption){$('label110').textContent=caption;$('code110').value=text;$('share110').hidden=false}
 function panel110(){
  const g=f110.group;
- $('sign110').hidden=!!f110.token;$('logout110').hidden=!f110.token;
+ $('sign110').hidden=!!f110.token;$('all121').hidden=$('logout110').hidden=!f110.token;
  $('new110').hidden=!f110.token||!!g;$('member110').hidden=!g;
  $('unlock110').hidden=f110.active;$('tools110').hidden=!f110.active;
  $('admin110').hidden=!g?.admin;mark110();
@@ -649,6 +649,32 @@ async function busy110(fn){
 }
 function hook110(id,fn){$(id).onclick=()=>busy110(fn)}
 function nickname110(){let n=$('alias110').value.trim();if(!n)throw Error('Введите имя для семьи.');return n}
+async function device121(mode,record){
+ const db=await new Promise((ok,no)=>{
+  const req=indexedDB.open('firstspoon-device-121',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('session');
+  req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error);req.onblocked=()=>no(Error('storage'))
+ });
+ try{return await new Promise((ok,no)=>{
+  const tx=db.transaction('session',mode==='read'?'readonly':'readwrite'),st=tx.objectStore('session');
+  const op=mode==='read'?st.get('me'):mode==='write'?st.put(record,'me'):st.delete('me');
+  tx.oncomplete=()=>ok(op.result);tx.onabort=()=>no(tx.error)
+ })}finally{db.close()}
+}
+async function remember121(token){
+ const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const box=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes110.encode(token));
+ await device121('write',{key,iv,box})
+}
+async function restore121(){
+ const r=await device121('read');if(!r)return '';
+ return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.iv},r.key,r.box))
+}
+async function forget121(){
+ try{sessionStorage.removeItem(session120)}catch{}
+ await device121('delete').catch(()=>{})
+}
 const session120='spoon.session.120';
 async function enter120(){
  const g=await apiCall110('status');
@@ -679,7 +705,7 @@ async function upgrade120(source){
 function setup110(){
  mark110();
  if(!/^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/family$/.test(api110)||!/^\d+$/.test(bot110)){
-  $('telegram110').disabled=true;note110('Предпросмотр 1.2.0. Telegram и сервер пока не подключены. Дневник работает локально.');return
+  $('telegram110').disabled=true;note110('Предпросмотр 1.2.1. Telegram и сервер пока не подключены. Дневник работает локально.');return
  }
  let nonce='',validUntil=0;
  hook110('telegram110',async()=>{
@@ -698,9 +724,14 @@ function setup110(){
   note110('Подтвердите вход в Telegram. Если окно не открылось, разрешите всплывающие окна для сайта.');
   Telegram.Login.auth(opts,res=>busy110(async()=>{
    if(f110.token)return;if(!res?.id_token)throw Error('Вход отменён.');
-   f110.token=(await apiCall110('login',{token:res.id_token})).token;
-   try{sessionStorage.setItem(session120,f110.token)}catch{}
-   await enter120()
+   const remember=$('remember121').checked;
+   f110.token=(await apiCall110('login',{token:res.id_token,remember})).token;
+   await forget121();
+   let failed=false;
+   if(remember){try{await remember121(f110.token)}catch{failed=true}}
+   if(!remember||failed)try{sessionStorage.setItem(session120,f110.token)}catch{}
+   panel110();await enter120();
+   if(failed)note110('Вход выполнен, но устройство не сохранило сеанс. Проверьте свободное место.')
   }))
  });
  hook110('create110',async()=>{
@@ -735,10 +766,15 @@ function setup110(){
  });
  hook110('revoke110',async()=>{f110.group=await apiCall110('revoke');hideCode110();panel110();note110('Приглашение отозвано.')});
  hook110('copy110',async()=>{await navigator.clipboard.writeText($('code110').value);note110('Скопировано. Не публикуйте код.')});
- hook110('logout110',async()=>{
-  if(!confirm('Выйти? Повторный вход через Telegram. Неотправленный черновик останется на устройстве.'))return;
-  try{await apiCall110('logout')}finally{if(f110.active&&!f110.dirty&&localStorage.getItem(draftKey110())===f110.previous)localStorage.removeItem(draftKey110());hideCode110();try{sessionStorage.removeItem(session120)}catch{}$('secret110').value='';$('joinCode110').value='';location.reload()}
- })
+ async function leave121(all){
+  if(!confirm(all?'Завершить все сеансы своего аккаунта? Другие участники сохранят доступ.':'Выйти на этом устройстве? Черновик останется на телефоне.'))return;
+  try{await apiCall110(all?'logoutAll':'logout')}catch(e){
+   if(all)throw e;
+   if(!confirm('Сервер не подтвердил выход. Удалить вход только на телефоне?'))return
+  }
+  await forget121();hideCode110();location.reload()
+ }
+ hook110('logout110',()=>leave121(false));hook110('all121',()=>leave121(true));
  if(typeof location==='undefined')return;
  const params=new URLSearchParams(location.hash.slice(1)),init=params.get('tgWebAppData'),invite=params.get('invite');
  if(init||invite||location.search==='?family'){
@@ -747,7 +783,11 @@ function setup110(){
   if(invite&&/^FS2\.[\w-]{43}$/.test(invite))$('joinCode110').value=invite
  }
  let saved='';try{saved=sessionStorage.getItem(session120)}catch{}
- if(init||saved)busy110(async()=>{
+ busy110(async()=>{
+  if(!init&&!saved){
+   try{saved=await restore121()}catch{note110('Не удалось проверить сохранённый вход. Войдите через Telegram.');return}
+   if(!saved)return
+  }
   note110('Проверяем доступ к семье…');
   if(init){
    try{sessionStorage.removeItem(session120)}catch{}
@@ -767,7 +807,7 @@ $('importTop').onclick=()=>$('file').click();$('saveTop').onclick=()=>$('backup'
 function unavailable(){$('ready').textContent='Офлайн-доступ не подтверждён. Откройте страницу в Safari с интернетом.'}
 if('serviceWorker' in navigator){
 navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async r=>{
-let c=await caches.open('spoon-v120');if(await c.match('./index.html'))$('ready').textContent='✓ Дневник доступен без сети';else unavailable()
+let c=await caches.open('spoon-v121');if(await c.match('./index.html'))$('ready').textContent='✓ Дневник доступен без сети';else unavailable()
 }).catch(unavailable)
 }else unavailable()
 </script></html>
